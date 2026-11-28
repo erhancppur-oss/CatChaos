@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Kimse bakmıyorken devir gitsin!</string>
+    <string name="play">Oyna</string>
+    <string name="levels">Bölümler</string>
+    <string name="shop">Kedi Dükkanı</string>
+    <string name="settings">Ayarlar</string>
+    <string name="back">Geri</string>
+    <string name="start">Başla!</string>
+    <string name="level_n">Bölüm %d</string>
+    <string name="level_locked">Önce bir önceki bölümü bitir!</string>
+
+    <string-array name="world_names">
+        <item>Oturma Odası</item>
+        <item>Mutfak</item>
+        <item>Ev Ofisi</item>
+        <item>Yatak Odası</item>
+        <item>Büyükannenin Salonu</item>
+        <item>Antikacı</item>
+        <item>Düğün Salonu</item>
+        <item>Yılbaşı Gecesi</item>
+    </string-array>
+    <string-array name="owner_hints">
+        <item>Gözü telefonda… ama arada bir sana bakıyor.</item>
+        <item>Mutfak saati çaldığında aşçı arkasını dönüyor!</item>
+        <item>Görüntülü toplantı! Cümle aralarında sana göz atıyor.</item>
+        <item>Şşş, uyuyor. Gürültülü kırılmalar uyku çubuğunu doldurur ve onu uyandırır!</item>
+        <item>Büyükanne örgü örüyor ama kulakları çok keskin.</item>
+        <item>Antikacı gazetesinin üstünden bakıyor. Buradaki her şey paha biçilemez!</item>
+        <item>İki misafir izliyor. İki kat tehlike!</item>
+        <item>Babam hediye paketliyor. Yılbaşında yakalanma!</item>
+    </string-array>
+
+    <string name="goal_target">%s hasar ver</string>
+    <string name="goal_treasure">✨ Hazineyi kır</string>
+    <string name="goal_combo">x%d kombo yap</string>
+    <string name="goal_break">%d eşya kır</string>
+    <string name="goal_stealth">👁 çubuğu yarıyı geçmesin</string>
+    <string name="goal_speed">Hedefe %d sn kala ulaş</string>
+    <string name="hint_doorbell">🔔 Kapı çalabilir – bedava kaos zamanı!</string>
+
+    <string name="go">BAŞLA!</string>
+    <string name="combo">KOMBO</string>
+    <string name="spotted">GÖRÜLDÜN!</string>
+    <string name="freeze">DUR</string>
+    <string name="hidden">Saklandın – kimse seni göremez</string>
+    <string name="abil_zoomies">Çılgın Koşu</string>
+    <string name="abil_sweep">Kuyruk Süpür</string>
+    <string name="abil_cute">Tatlı Miyav</string>
+    <string name="new_skill">✨ Yeni yetenek açıldı!</string>
+    <string name="skill_zoomies">birkaç saniye süper hızlı koş.</string>
+    <string name="skill_sweep">yakınındaki her şeyi tek seferde raftan süpür!</string>
+    <string name="skill_cute">sahibinin kalbini erit – şüphe azalır.</string>
+    <string name="tip_tap">Bir eşyaya dokun – kedin onu aşağı atar!</string>
+    <string name="tip_freeze">Sahibi dönüyor! DUR\'a ya da kediye dokun!</string>
+    <string name="tip_hide">İpucu: kutuya saklan – orada kimse seni görmez.</string>
+
+    <string name="paused">Duraklatıldı</string>
+    <string name="resume">Devam et</string>
+    <string name="restart">Yeniden başla</string>
+    <string name="next">Sonraki bölüm</string>
+    <string name="retry">Tekrar dene</string>
+    <string name="win_title">Mükemmel kaos!</string>
+    <string name="lose_caught">Suçüstü yakalandın!</string>
+    <string name="lose_time">Yeterince kaos yok…</string>
+    <string name="damage">Hasar</string>
+    <string name="fish_earned">+%d 🐟</string>
+    <string name="ad_revive">📺 Telefon çaldı! Devam et</string>
+    <string name="ad_time">📺 +10 saniye</string>
+    <string name="ad_double">📺 Balıkları ikiye katla (+%d)</string>
+    <string name="ad_not_ready">Reklam henüz hazır değil – birazdan tekrar dene.</string>
+
+    <string name="shop_cats">Kediler</string>
+    <string name="shop_hats">Şapkalar</string>
+    <string name="owned">Sende var</string>
+    <string name="selected">✔ Seçili</string>
+    <string name="not_enough">Yeterli balık yok! Daha çok bölüm oyna.</string>
+    <string name="free_fish">📺 Bedava 100 🐟</string>
+    <string name="free_fish_wait">Bedava balık %d dk sonra</string>
+    <string-array name="cat_names">
+        <item>Tekir</item>
+        <item>Smokin</item>
+        <item>Siyam</item>
+        <item>Üç Renkli</item>
+        <item>Ninja</item>
+        <item>Tombul</item>
+        <item>Sfenks</item>
+        <item>İran</item>
+    </string-array>
+    <string-array name="cat_desc">
+        <item>Klasik baş belası.</item>
+        <item>Şık takım, tatlı miyav.</item>
+        <item>Pati çabukluğu.</item>
+        <item>Şanslı: +%30 balık.</item>
+        <item>Sinsi: fark edilmesi çok zor.</item>
+        <item>Ağır patiler: daha güçlü iter.</item>
+        <item>En hızlı kedi.</item>
+        <item>Pofuduk: en güçlü Tatlı Miyav.</item>
+    </string-array>
+    <string-array name="hat_names">
+        <item>Şapkasız</item>
+        <item>Fiyonk</item>
+        <item>Parti şapkası</item>
+        <item>Taç</item>
+        <item>Korsan şapkası</item>
+        <item>Ninja bandı</item>
+        <item>Noel Baba şapkası</item>
+        <item>Aşçı şapkası</item>
+        <item>Güneş gözlüğü</item>
+        <item>Büyücü şapkası</item>
+    </string-array>
+
+    <string name="set_music">Müzik</string>
+    <string name="set_sfx">Ses efektleri</string>
+    <string name="set_voice">Ev sahibinin sesi</string>
+    <string name="set_bubbles">Konuşma balonları</string>
+    <string name="set_vibration">Titreşim</string>
+    <string name="set_language">Dil</string>
+    <string name="lang_system">Sistem dili</string>
+    <string name="test_voice">🔊 Sesleri dene</string>
+    <string name="install_voice">Ses verisini yükle</string>
+    <string name="set_privacy_options">Gizlilik seçenekleri</string>
+    <string name="set_privacy_policy">Gizlilik politikası</string>
+    <string name="set_credits">Ses kaynakları</string>
+
+    <string-array name="say_alert">
+        <item>Hm?</item>
+        <item>Bu kedi ne yapıyor…</item>
+        <item>Ha?</item>
+        <item>Hmm…</item>
+    </string-array>
+    <string-array name="say_innocent">
+        <item>Uslu kedi…</item>
+        <item>Ay, ne kadar masum.</item>
+        <item>Hmm. Her şey yolunda.</item>
+        <item>Ne tatlı bir kedi.</item>
+    </string-array>
+    <string-array name="say_mess">
+        <item>Bunu kim yaptı?!</item>
+        <item>Yine mi!</item>
+        <item>Eşyalarım!!</item>
+        <item>Burada ne oldu?!</item>
+        <item>Sen mi yaptın?</item>
+    </string-array>
+    <string-array name="say_caught">
+        <item>YARAMAZ KEDİ!</item>
+        <item>GÖRDÜM SENİ!</item>
+        <item>Hey! Dur orada!</item>
+        <item>Yakaladım seni!</item>
+    </string-array>
+    <string-array name="say_ouch">
+        <item>AHH!</item>
+        <item>Ay, kafam!</item>
+        <item>Aaah!</item>
+    </string-array>
+    <string-array name="say_cute">
+        <item>Ayyy, çok tatlı!</item>
+        <item>Kim uslu kedi?</item>
+        <item>Sana kızamıyorum ki.</item>
+    </string-array>
+    <string-array name="say_doorbell">
+        <item>Geliyorum!</item>
+        <item>Kapı çaldı!</item>
+        <item>Bir dakika!</item>
+    </string-array>
+    <string-array name="say_back">
+        <item>Geldim!</item>
+        <item>Tamam, nerede kalmıştım…</item>
+    </string-array>
+    <string-array name="say_fake">
+        <item>Yok, bir şey yok.</item>
+        <item>Boş ver.</item>
+    </string-array>
+    <string-array name="say_heard">
+        <item>O ses de neydi?!</item>
+        <item>Bir şey mi kırıldı?</item>
+        <item>Ha?! O neydi?</item>
+    </string-array>
+    <string-array name="say_wake">
+        <item>Ne?! Kim var orada?</item>
+        <item>Ha? Bir ses duydum!</item>
+    </string-array>
+    <string-array name="say_call">
+        <item>Alo? Aa, selam anne!</item>
+        <item>Alo? Evet, konuşabilirim.</item>
+    </string-array>
+    <string-array name="say_win">
+        <item>Ne dağınıklık…</item>
+    </string-array>
+    <string-array name="chatter_phone">
+        <item>Haha, şu videoya bak!</item>
+        <item>Çok komik.</item>
+        <item>Bir bölüm daha…</item>
+        <item>Oo, indirim var!</item>
+    </string-array>
+    <string-array name="chatter_chef">
+        <item>Biraz daha tuz…</item>
+        <item>Mmm, güzel kokuyor!</item>
+        <item>Karabiber nerede?</item>
+        <item>Neredeyse hazır…</item>
+    </string-array>
+    <string-array name="chatter_worker">
+        <item>Beni duyabiliyor musunuz?</item>
+        <item>Mikrofonunuz kapalı!</item>
+        <item>Buna sonra dönelim.</item>
+        <item>Sonraki slayt lütfen.</item>
+    </string-array>
+    <string-array name="chatter_sleeper">
+        <item>Zzz…</item>
+    </string-array>
+    <string-array name="chatter_grandma">
+        <item>Bir düz, iki ters…</item>
+        <item>Ne güzel bir atkı oluyor.</item>
+        <item>Gözlüğüm nerede?</item>
+    </string-array>
+    <string-array name="chatter_shop">
+        <item>Hmm, ilginç haber.</item>
+        <item>Şu fiyatlara bak…</item>
+        <item>Çok nadir, çok pahalı.</item>
+    </string-array>
+    <string-array name="chatter_guest">
+        <item>Ne güzel bir düğün!</item>
+        <item>Şerefe!</item>
+        <item>Haha, sahi mi?</item>
+        <item>O pasta bize mi?</item>
+    </string-array>
+    <string-array name="chatter_parent">
+        <item>Bant nerede?</item>
+        <item>Ho ho ho!</item>
+        <item>Bir hediye daha…</item>
+    </string-array>
+</resources>

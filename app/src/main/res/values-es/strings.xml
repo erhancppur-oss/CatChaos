@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">¡Tíralo todo… cuando nadie mire!</string>
+    <string name="play">Jugar</string>
+    <string name="levels">Niveles</string>
+    <string name="shop">Tienda gatuna</string>
+    <string name="settings">Ajustes</string>
+    <string name="back">Atrás</string>
+    <string name="start">¡Empezar!</string>
+    <string name="level_n">Nivel %d</string>
+    <string name="level_locked">¡Primero termina el nivel anterior!</string>
+    <string-array name="world_names">
+        <item>Salón</item>
+        <item>Cocina</item>
+        <item>Oficina en casa</item>
+        <item>Dormitorio</item>
+        <item>Salita de la abuela</item>
+        <item>Tienda de antigüedades</item>
+        <item>Salón de bodas</item>
+        <item>Nochebuena</item>
+    </string-array>
+    <string-array name="owner_hints">
+        <item>Está pegado al móvil… pero de vez en cuando te vigila.</item>
+        <item>¡El chef se da la vuelta cuando suena el temporizador!</item>
+        <item>¡Videollamada! Te mira entre frase y frase.</item>
+        <item>Shh, está dormido. Los golpes fuertes llenan su barra de sueño ¡y lo despiertan!</item>
+        <item>La abuela teje, pero tiene un oído finísimo.</item>
+        <item>El anticuario mira por encima del periódico. ¡Aquí todo es carísimo!</item>
+        <item>Dos invitados vigilan. ¡Doble peligro!</item>
+        <item>Papá envuelve regalos. ¡Que no te pillen en Nochebuena!</item>
+    </string-array>
+    <string name="goal_target">Causa %s de daños</string>
+    <string name="goal_treasure">Rompe el ✨ tesoro</string>
+    <string name="goal_combo">Haz un combo x%d</string>
+    <string name="goal_break">Rompe %d cosas</string>
+    <string name="goal_stealth">Mantén la barra 👁 bajo la mitad</string>
+    <string name="goal_speed">Llega al objetivo con %d s de sobra</string>
+    <string name="hint_doorbell">🔔 Puede sonar el timbre: ¡caos gratis!</string>
+    <string name="go">¡YA!</string>
+    <string name="combo">COMBO</string>
+    <string name="spotted">¡TE VIO!</string>
+    <string name="freeze">QUIETO</string>
+    <string name="hidden">Escondido: nadie te ve</string>
+    <string name="abil_zoomies">Carrerita</string>
+    <string name="abil_sweep">Coletazo</string>
+    <string name="abil_cute">Miau tierno</string>
+    <string name="new_skill">✨ ¡Nueva habilidad!</string>
+    <string name="skill_zoomies">corre súper rápido unos segundos.</string>
+    <string name="skill_sweep">¡barre de golpe todo lo que tengas cerca!</string>
+    <string name="skill_cute">derrite el corazón del dueño: baja la sospecha.</string>
+    <string name="tip_tap">Toca un objeto: ¡tu gato lo tirará!</string>
+    <string name="tip_freeze">¡El dueño se gira! ¡Toca QUIETO o al gato!</string>
+    <string name="tip_hide">Consejo: escóndete en la caja, ahí nadie te ve.</string>
+    <string name="paused">Pausa</string>
+    <string name="resume">Continuar</string>
+    <string name="restart">Reiniciar</string>
+    <string name="next">Siguiente nivel</string>
+    <string name="retry">Reintentar</string>
+    <string name="win_title">¡Caos perfecto!</string>
+    <string name="lose_caught">¡Pillado con las patas en la masa!</string>
+    <string name="lose_time">No hubo suficiente caos…</string>
+    <string name="damage">Daños</string>
+    <string name="fish_earned">+%d 🐟</string>
+    <string name="ad_revive">📺 ¡Una llamada! Continuar</string>
+    <string name="ad_time">📺 +10 segundos</string>
+    <string name="ad_double">📺 Doble de peces (+%d)</string>
+    <string name="ad_not_ready">El anuncio aún no está listo. Inténtalo en un momento.</string>
+    <string name="shop_cats">Gatos</string>
+    <string name="shop_hats">Sombreros</string>
+    <string name="owned">Tuyo</string>
+    <string name="selected">✔ Elegido</string>
+    <string name="not_enough">¡No tienes peces suficientes! Juega más niveles.</string>
+    <string name="free_fish">📺 100 🐟 gratis</string>
+    <string name="free_fish_wait">Peces gratis en %d min</string>
+    <string-array name="cat_names">
+        <item>Pelirrojo</item>
+        <item>Esmoquin</item>
+        <item>Siamés</item>
+        <item>Carey</item>
+        <item>Ninja</item>
+        <item>Gordi</item>
+        <item>Esfinge</item>
+        <item>Persa</item>
+    </string-array>
+    <string-array name="cat_desc">
+        <item>El travieso clásico.</item>
+        <item>Traje elegante, miau tierno.</item>
+        <item>Rápido de patas.</item>
+        <item>Suerte: +30 % de peces.</item>
+        <item>Sigiloso: mucho más difícil de ver.</item>
+        <item>Patas pesadas: empuja más fuerte.</item>
+        <item>El gato más rápido.</item>
+        <item>Esponjoso: el Miau tierno más fuerte.</item>
+    </string-array>
+    <string-array name="hat_names">
+        <item>Sin sombrero</item>
+        <item>Lazo</item>
+        <item>Gorro de fiesta</item>
+        <item>Corona</item>
+        <item>Sombrero pirata</item>
+        <item>Cinta ninja</item>
+        <item>Gorro de Papá Noel</item>
+        <item>Gorro de chef</item>
+        <item>Gafas de sol</item>
+        <item>Sombrero de mago</item>
+    </string-array>
+    <string name="set_music">Música</string>
+    <string name="set_sfx">Efectos de sonido</string>
+    <string name="set_voice">Voz del dueño</string>
+    <string name="set_bubbles">Bocadillos</string>
+    <string name="set_vibration">Vibración</string>
+    <string name="set_language">Idioma</string>
+    <string name="lang_system">Idioma del sistema</string>
+    <string name="test_voice">🔊 Probar voces</string>
+    <string name="install_voice">Instalar datos de voz</string>
+    <string name="set_privacy_options">Opciones de privacidad</string>
+    <string name="set_privacy_policy">Política de privacidad</string>
+    <string name="set_credits">Créditos de sonido</string>
+    <string-array name="say_alert"><item>¿Mmm?</item><item>¿Qué hace ese gato…?</item><item>¿Eh?</item><item>Mmm…</item></string-array>
+    <string-array name="say_innocent"><item>Buen gatito…</item><item>Ay, qué inocente.</item><item>Mmm. Todo bien.</item><item>Qué gato tan dulce.</item></string-array>
+    <string-array name="say_mess"><item>¡¿Quién hizo esto?!</item><item>¡Otra vez no!</item><item>¡¡Mis cosas!!</item><item>¡¿Qué ha pasado aquí?!</item><item>¿Fuiste TÚ?</item></string-array>
+    <string-array name="say_caught"><item>¡GATO MALO!</item><item>¡TE HE VISTO!</item><item>¡Eh! ¡Quieto ahí!</item><item>¡Te pillé!</item></string-array>
+    <string-array name="say_ouch"><item>¡AY!</item><item>¡Ay, mi cabeza!</item><item>¡Aaah!</item></string-array>
+    <string-array name="say_cute"><item>¡Ooh, qué mono!</item><item>¿Quién es un buen gatito?</item><item>No puedo enfadarme contigo.</item></string-array>
+    <string-array name="say_doorbell"><item>¡Voy!</item><item>¡La puerta!</item><item>¡Un momento!</item></string-array>
+    <string-array name="say_back"><item>¡Ya estoy!</item><item>Bueno, ¿por dónde iba…?</item></string-array>
+    <string-array name="say_fake"><item>Nah, nada.</item><item>Da igual.</item></string-array>
+    <string-array name="say_heard"><item>¡¿Qué ha sido ese ruido?!</item><item>¿Se ha roto algo?</item><item>¡¿Eh?! ¿Qué fue eso?</item></string-array>
+    <string-array name="say_wake"><item>¡¿Qué…?! ¿Quién anda ahí?</item><item>¿Eh? ¡He oído algo!</item></string-array>
+    <string-array name="say_call"><item>¿Diga? ¡Ah, hola mamá!</item><item>¿Sí? Sí, puedo hablar.</item></string-array>
+    <string-array name="say_win"><item>Menudo desastre…</item></string-array>
+    <string-array name="chatter_phone"><item>¡Jaja, mira este vídeo!</item><item>Qué risa.</item><item>Un episodio más…</item><item>¡Uy, rebajas!</item></string-array>
+    <string-array name="chatter_chef"><item>Un poco más de sal…</item><item>¡Mmm, qué bien huele!</item><item>¿Dónde está la pimienta?</item><item>Casi listo…</item></string-array>
+    <string-array name="chatter_worker"><item>¿Me oís?</item><item>¡Estás silenciado!</item><item>Lo retomamos luego.</item><item>Siguiente diapositiva, por favor.</item></string-array>
+    <string-array name="chatter_sleeper"><item>Zzz…</item></string-array>
+    <string-array name="chatter_grandma"><item>Un punto del derecho, dos del revés…</item><item>Qué bufanda tan bonita.</item><item>¿Dónde están mis gafas?</item></string-array>
+    <string-array name="chatter_shop"><item>Mmm, noticia interesante.</item><item>Los precios de hoy en día…</item><item>Muy raro, muy caro.</item></string-array>
+    <string-array name="chatter_guest"><item>¡Qué boda tan bonita!</item><item>¡Salud!</item><item>Jaja, ¿en serio?</item><item>¿Esa tarta es para nosotros?</item></string-array>
+    <string-array name="chatter_parent"><item>¿Dónde está el celo?</item><item>¡Jo, jo, jo!</item><item>Un regalo más…</item></string-array>
+</resources>

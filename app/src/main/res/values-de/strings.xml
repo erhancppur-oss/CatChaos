@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Runter damit… wenn keiner hinsieht!</string>
+    <string name="play">Spielen</string>
+    <string name="levels">Level</string>
+    <string name="shop">Katzenladen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="back">Zurück</string>
+    <string name="start">Los!</string>
+    <string name="level_n">Level %d</string>
+    <string name="level_locked">Schaffe zuerst das vorige Level!</string>
+    <string-array name="world_names">
+        <item>Wohnzimmer</item>
+        <item>Küche</item>
+        <item>Homeoffice</item>
+        <item>Schlafzimmer</item>
+        <item>Omas Stube</item>
+        <item>Antiquitätenladen</item>
+        <item>Hochzeitssaal</item>
+        <item>Heiligabend</item>
+    </string-array>
+    <string-array name="owner_hints">
+        <item>Er klebt am Handy… schaut aber ab und zu nach dir.</item>
+        <item>Der Koch dreht sich um, wenn der Küchenwecker klingelt!</item>
+        <item>Videocall! Zwischen den Sätzen schaut sie herüber.</item>
+        <item>Pssst, er schläft. Lautes Klirren füllt seine Schlafleiste – und weckt ihn!</item>
+        <item>Oma strickt, aber sie hört ausgezeichnet.</item>
+        <item>Der Händler späht über seine Zeitung. Hier ist alles unbezahlbar!</item>
+        <item>Zwei Gäste passen auf. Doppelte Gefahr!</item>
+        <item>Papa packt Geschenke ein. Lass dich an Heiligabend nicht erwischen!</item>
+    </string-array>
+    <string name="goal_target">Richte %s Schaden an</string>
+    <string name="goal_treasure">Zerbrich den ✨ Schatz</string>
+    <string name="goal_combo">Schaffe eine x%d-Kombo</string>
+    <string name="goal_break">Zerbrich %d Dinge</string>
+    <string name="goal_stealth">Halte die 👁-Leiste unter der Hälfte</string>
+    <string name="goal_speed">Erreiche das Ziel mit %d s Rest</string>
+    <string name="hint_doorbell">🔔 Vielleicht klingelt es – freie Chaos-Zeit!</string>
+    <string name="go">LOS!</string>
+    <string name="combo">KOMBO</string>
+    <string name="spotted">ERWISCHT!</string>
+    <string name="freeze">STOPP</string>
+    <string name="hidden">Versteckt – niemand sieht dich</string>
+    <string name="abil_zoomies">Flitzen</string>
+    <string name="abil_sweep">Schwanzfeger</string>
+    <string name="abil_cute">Süßes Miau</string>
+    <string name="new_skill">✨ Neue Fähigkeit!</string>
+    <string name="skill_zoomies">ein paar Sekunden superschnell rennen.</string>
+    <string name="skill_sweep">alles in deiner Nähe auf einmal runterfegen!</string>
+    <string name="skill_cute">das Herz des Besitzers schmelzen – der Verdacht sinkt.</string>
+    <string name="tip_tap">Tippe auf einen Gegenstand – deine Katze wirft ihn runter!</string>
+    <string name="tip_freeze">Der Besitzer dreht sich um! Tippe STOPP oder die Katze!</string>
+    <string name="tip_hide">Tipp: Versteck dich im Karton – dort sieht dich keiner.</string>
+    <string name="paused">Pause</string>
+    <string name="resume">Weiter</string>
+    <string name="restart">Neustart</string>
+    <string name="next">Nächstes Level</string>
+    <string name="retry">Nochmal</string>
+    <string name="win_title">Perfektes Chaos!</string>
+    <string name="lose_caught">Auf frischer Pfote ertappt!</string>
+    <string name="lose_time">Nicht genug Chaos…</string>
+    <string name="damage">Schaden</string>
+    <string name="fish_earned">+%d 🐟</string>
+    <string name="ad_revive">📺 Ein Anruf! Weiterspielen</string>
+    <string name="ad_time">📺 +10 Sekunden</string>
+    <string name="ad_double">📺 Doppelte Fische (+%d)</string>
+    <string name="ad_not_ready">Die Werbung ist noch nicht bereit – versuch es gleich nochmal.</string>
+    <string name="shop_cats">Katzen</string>
+    <string name="shop_hats">Hüte</string>
+    <string name="owned">Gekauft</string>
+    <string name="selected">✔ Ausgewählt</string>
+    <string name="not_enough">Nicht genug Fische! Spiel weitere Level.</string>
+    <string name="free_fish">📺 100 🐟 gratis</string>
+    <string name="free_fish_wait">Gratis-Fische in %d Min.</string>
+    <string-array name="cat_names">
+        <item>Rotschopf</item>
+        <item>Smoking</item>
+        <item>Siam</item>
+        <item>Glückskatze</item>
+        <item>Ninja</item>
+        <item>Moppel</item>
+        <item>Sphynx</item>
+        <item>Perser</item>
+    </string-array>
+    <string-array name="cat_desc">
+        <item>Der klassische Unruhestifter.</item>
+        <item>Schicker Anzug, süßes Miau.</item>
+        <item>Flink auf den Pfoten.</item>
+        <item>Glück: +30 % Fische.</item>
+        <item>Schleichend: viel schwerer zu entdecken.</item>
+        <item>Schwere Pfoten: schiebt stärker.</item>
+        <item>Die schnellste Katze.</item>
+        <item>Flauschig: stärkstes Süßes Miau.</item>
+    </string-array>
+    <string-array name="hat_names">
+        <item>Kein Hut</item>
+        <item>Schleife</item>
+        <item>Partyhut</item>
+        <item>Krone</item>
+        <item>Piratenhut</item>
+        <item>Ninja-Band</item>
+        <item>Weihnachtsmütze</item>
+        <item>Kochmütze</item>
+        <item>Sonnenbrille</item>
+        <item>Zauberhut</item>
+    </string-array>
+    <string name="set_music">Musik</string>
+    <string name="set_sfx">Soundeffekte</string>
+    <string name="set_voice">Stimme des Besitzers</string>
+    <string name="set_bubbles">Sprechblasen</string>
+    <string name="set_vibration">Vibration</string>
+    <string name="set_language">Sprache</string>
+    <string name="lang_system">Systemsprache</string>
+    <string name="test_voice">🔊 Stimmen testen</string>
+    <string name="install_voice">Sprachdaten installieren</string>
+    <string name="set_privacy_options">Datenschutzoptionen</string>
+    <string name="set_privacy_policy">Datenschutzerklärung</string>
+    <string name="set_credits">Sound-Quellen</string>
+    <string-array name="say_alert"><item>Hm?</item><item>Was macht die Katze da…</item><item>Hä?</item><item>Hmm…</item></string-array>
+    <string-array name="say_innocent"><item>Brave Katze…</item><item>Ach, so unschuldig.</item><item>Hmm. Alles gut.</item><item>So eine süße Katze.</item></string-array>
+    <string-array name="say_mess"><item>Wer war das?!</item><item>Nicht schon wieder!</item><item>Meine Sachen!!</item><item>Was ist hier passiert?!</item><item>Warst DU das?</item></string-array>
+    <string-array name="say_caught"><item>BÖSE KATZE!</item><item>ICH HAB DAS GESEHEN!</item><item>Hey! Halt!</item><item>Erwischt!</item></string-array>
+    <string-array name="say_ouch"><item>AUA!</item><item>Au, mein Kopf!</item><item>Aaah!</item></string-array>
+    <string-array name="say_cute"><item>Ooh, wie süß!</item><item>Wer ist eine brave Katze?</item><item>Ich kann dir nicht böse sein.</item></string-array>
+    <string-array name="say_doorbell"><item>Komme!</item><item>Oh, die Tür!</item><item>Moment!</item></string-array>
+    <string-array name="say_back"><item>Bin wieder da!</item><item>So, wo war ich…</item></string-array>
+    <string-array name="say_fake"><item>Ach, nichts.</item><item>Egal.</item></string-array>
+    <string-array name="say_heard"><item>Was war das für ein Geräusch?!</item><item>Ist da was kaputtgegangen?</item><item>Hä?! Was war das?</item></string-array>
+    <string-array name="say_wake"><item>Wa…?! Wer ist da?</item><item>Hä? Ich hab was gehört!</item></string-array>
+    <string-array name="say_call"><item>Hallo? Oh, hi Mama!</item><item>Hallo? Ja, ich kann reden.</item></string-array>
+    <string-array name="say_win"><item>Was für ein Chaos…</item></string-array>
+    <string-array name="chatter_phone"><item>Haha, schau dir das Video an!</item><item>Lol.</item><item>Noch eine Folge…</item><item>Oh, ein Angebot!</item></string-array>
+    <string-array name="chatter_chef"><item>Noch etwas Salz…</item><item>Mmm, riecht gut!</item><item>Wo ist der Pfeffer?</item><item>Fast fertig…</item></string-array>
+    <string-array name="chatter_worker"><item>Hört ihr mich?</item><item>Du bist stummgeschaltet!</item><item>Darauf kommen wir zurück.</item><item>Nächste Folie, bitte.</item></string-array>
+    <string-array name="chatter_sleeper"><item>Zzz…</item></string-array>
+    <string-array name="chatter_grandma"><item>Eine rechts, zwei links…</item><item>So ein schöner Schal.</item><item>Wo ist meine Brille?</item></string-array>
+    <string-array name="chatter_shop"><item>Hmm, interessante Nachrichten.</item><item>Diese Preise heutzutage…</item><item>Sehr selten, sehr teuer.</item></string-array>
+    <string-array name="chatter_guest"><item>Was für eine schöne Hochzeit!</item><item>Prost!</item><item>Haha, wirklich?</item><item>Ist die Torte für uns?</item></string-array>
+    <string-array name="chatter_parent"><item>Wo ist das Klebeband?</item><item>Ho ho ho!</item><item>Noch ein Geschenk…</item></string-array>
+</resources>

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Cat Chaos</string>
+    <string name="tagline">Knock it off… when nobody\'s looking!</string>
+    <string name="play">Play</string>
+    <string name="levels">Levels</string>
+    <string name="shop">Cat Shop</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="start">Start!</string>
+    <string name="level_n">Level %d</string>
+    <string name="level_locked">Finish the previous level first!</string>
+
+    <string-array name="world_names">
+        <item>Living Room</item>
+        <item>Kitchen</item>
+        <item>Home Office</item>
+        <item>Bedroom</item>
+        <item>Grandma\'s Parlour</item>
+        <item>Antique Shop</item>
+        <item>Wedding Hall</item>
+        <item>Christmas Eve</item>
+    </string-array>
+    <string-array name="owner_hints">
+        <item>He\'s glued to his phone… but he checks on you now and then.</item>
+        <item>The chef turns around when the kitchen timer dings!</item>
+        <item>Video call! She glances over between sentences.</item>
+        <item>Shh, he\'s asleep. Loud crashes fill his sleep meter – and wake him up!</item>
+        <item>Grandma is knitting, but her ears are very sharp.</item>
+        <item>The shopkeeper peeks over his newspaper. Everything here is priceless!</item>
+        <item>Two guests are watching. Twice the danger!</item>
+        <item>Dad is wrapping presents. Don\'t get caught on Christmas Eve!</item>
+    </string-array>
+
+    <string name="goal_target">Cause %s of damage</string>
+    <string name="goal_treasure">Break the ✨ treasure</string>
+    <string name="goal_combo">Make a x%d combo</string>
+    <string name="goal_break">Break %d things</string>
+    <string name="goal_stealth">Keep the 👁 bar under half</string>
+    <string name="goal_speed">Reach the target with %ds left</string>
+    <string name="hint_doorbell">🔔 Someone may ring the doorbell – free chaos time!</string>
+
+    <string name="go">GO!</string>
+    <string name="combo">COMBO</string>
+    <string name="spotted">SPOTTED!</string>
+    <string name="freeze">FREEZE</string>
+    <string name="hidden">Hidden – nobody can see you</string>
+    <string name="abil_zoomies">Zoomies</string>
+    <string name="abil_sweep">Tail Sweep</string>
+    <string name="abil_cute">Cute Meow</string>
+    <string name="new_skill">✨ New skill unlocked!</string>
+    <string name="skill_zoomies">run super fast for a few seconds.</string>
+    <string name="skill_sweep">swipe everything near you off the shelf at once!</string>
+    <string name="skill_cute">melt the owner\'s heart – suspicion drops.</string>
+    <string name="tip_tap">Tap an object – your cat knocks it off!</string>
+    <string name="tip_freeze">The owner is turning! Tap FREEZE or the cat!</string>
+    <string name="tip_hide">Tip: hide in the box – nobody sees you there.</string>
+
+    <string name="paused">Paused</string>
+    <string name="resume">Resume</string>
+    <string name="restart">Restart</string>
+    <string name="next">Next level</string>
+    <string name="retry">Try again</string>
+    <string name="win_title">Purrfect chaos!</string>
+    <string name="lose_caught">Caught red-pawed!</string>
+    <string name="lose_time">Not enough chaos…</string>
+    <string name="damage">Damage</string>
+    <string name="fish_earned">+%d 🐟</string>
+    <string name="ad_revive">📺 Phone call! Continue</string>
+    <string name="ad_time">📺 +10 seconds</string>
+    <string name="ad_double">📺 Double fish (+%d)</string>
+    <string name="ad_not_ready">The ad is not ready yet – try again in a moment.</string>
+
+    <string name="shop_cats">Cats</string>
+    <string name="shop_hats">Hats</string>
+    <string name="owned">Owned</string>
+    <string name="selected">✔ Selected</string>
+    <string name="not_enough">Not enough fish! Play more levels.</string>
+    <string name="free_fish">📺 Free 100 🐟</string>
+    <string name="free_fish_wait">Free fish in %d min</string>
+    <string-array name="cat_names">
+        <item>Ginger</item>
+        <item>Tuxedo</item>
+        <item>Siamese</item>
+        <item>Calico</item>
+        <item>Ninja</item>
+        <item>Chonk</item>
+        <item>Sphynx</item>
+        <item>Persian</item>
+    </string-array>
+    <string-array name="cat_desc">
+        <item>The classic troublemaker.</item>
+        <item>Fancy suit, cute meow.</item>
+        <item>Quick on its paws.</item>
+        <item>Lucky: +30% fish.</item>
+        <item>Stealthy: much harder to spot.</item>
+        <item>Heavy paws: pushes harder.</item>
+        <item>The fastest cat.</item>
+        <item>So fluffy: strongest Cute Meow.</item>
+    </string-array>
+    <string-array name="hat_names">
+        <item>No hat</item>
+        <item>Bow</item>
+        <item>Party hat</item>
+        <item>Crown</item>
+        <item>Pirate hat</item>
+        <item>Ninja band</item>
+        <item>Santa hat</item>
+        <item>Chef hat</item>
+        <item>Sunglasses</item>
+        <item>Wizard hat</item>
+    </string-array>
+
+    <string name="set_music">Music</string>
+    <string name="set_sfx">Sound effects</string>
+    <string name="set_voice">Owner voice</string>
+    <string name="set_bubbles">Speech bubbles</string>
+    <string name="set_vibration">Vibration</string>
+    <string name="set_language">Language</string>
+    <string name="lang_system">System default</string>
+    <string name="test_voice">🔊 Test voices</string>
+    <string name="install_voice">Install voice data</string>
+    <string name="set_privacy_options">Privacy options</string>
+    <string name="set_privacy_policy">Privacy policy</string>
+    <string name="set_credits">Sound credits</string>
+    <string name="credits_text" translatable="false">Real recordings from Wikimedia Commons:\n\n• MeowUSA.wav – SalomeCzapiewski (CC0)\n• Meow of a Siamese cat – freemaster2 (CC0)\n• Socks Clinton meow – public domain\n• Weibliche Britisch Kurzhaar will Futter – PantheraLeo1359531 (CC BY 4.0)\n• Jupey purring – Pangea1962 (CC BY-SA 4.0)\n• Cat hissing – Zabuhailo (CC0)\n• Young man snoring – TONY LU (CC BY-SA 4.0)\n• Cri Wilhelm – Joseph SARDIN (CC0)\n• WAPP-Scream – Dued1 (CC0)\n• Short clip of girl laughing – lmbubec (CC0)\n• approx-800-laugh-1 – lonemonk on freesound.org (CC BY 3.0)\n• Laugh.wav – Abduhlamidala (CC BY-SA 4.0)\n• Glass breaking 1–4 – Gravity Sound (CC BY 4.0)\n• ahhh – UncleSigmund (CC0)\n\nRecordings were trimmed and normalised. Licences: creativecommons.org/licenses. Music and other effects are generated by the game.</string>
+
+    <!-- what the owners say -->
+    <string-array name="say_alert">
+        <item>Hm?</item>
+        <item>What\'s that cat doing…</item>
+        <item>Huh?</item>
+        <item>Hmm…</item>
+    </string-array>
+    <string-array name="say_innocent">
+        <item>Good kitty…</item>
+        <item>Aww, so innocent.</item>
+        <item>Hmm. All fine.</item>
+        <item>Such a sweet cat.</item>
+    </string-array>
+    <string-array name="say_mess">
+        <item>Who did this?!</item>
+        <item>Not again!</item>
+        <item>My stuff!!</item>
+        <item>What happened here?!</item>
+        <item>Was that YOU?</item>
+    </string-array>
+    <string-array name="say_caught">
+        <item>BAD KITTY!</item>
+        <item>I SAW THAT!</item>
+        <item>Hey! Stop right there!</item>
+        <item>Caught you!</item>
+    </string-array>
+    <string-array name="say_ouch">
+        <item>OUCH!</item>
+        <item>Ow, my head!</item>
+        <item>Aaah!</item>
+    </string-array>
+    <string-array name="say_cute">
+        <item>Awww, so cute!</item>
+        <item>Who\'s a good kitty?</item>
+        <item>I can\'t be mad at you.</item>
+    </string-array>
+    <string-array name="say_doorbell">
+        <item>Coming!</item>
+        <item>Oh, the door!</item>
+        <item>Just a minute!</item>
+    </string-array>
+    <string-array name="say_back">
+        <item>I\'m back!</item>
+        <item>Okay, where was I…</item>
+    </string-array>
+    <string-array name="say_fake">
+        <item>Nah, nothing.</item>
+        <item>Never mind.</item>
+    </string-array>
+    <string-array name="say_heard">
+        <item>What was that noise?!</item>
+        <item>Did something break?</item>
+        <item>Huh?! What was that?</item>
+    </string-array>
+    <string-array name="say_wake">
+        <item>Wha—?! Who\'s there?</item>
+        <item>Huh? I heard something!</item>
+    </string-array>
+    <string-array name="say_call">
+        <item>Hello? Oh, hi Mom!</item>
+        <item>Hello? Yes, I can talk.</item>
+    </string-array>
+    <string-array name="say_win">
+        <item>What a mess…</item>
+    </string-array>
+    <string-array name="chatter_phone">
+        <item>Haha, look at this video!</item>
+        <item>Lol.</item>
+        <item>One more episode…</item>
+        <item>Ooh, a sale!</item>
+    </string-array>
+    <string-array name="chatter_chef">
+        <item>A little more salt…</item>
+        <item>Mmm, smells good!</item>
+        <item>Where\'s the pepper?</item>
+        <item>Almost ready…</item>
+    </string-array>
+    <string-array name="chatter_worker">
+        <item>Can you hear me?</item>
+        <item>You\'re on mute!</item>
+        <item>Let\'s circle back on that.</item>
+        <item>Next slide, please.</item>
+    </string-array>
+    <string-array name="chatter_sleeper">
+        <item>Zzz…</item>
+    </string-array>
+    <string-array name="chatter_grandma">
+        <item>Knit one, purl two…</item>
+        <item>Such a lovely scarf.</item>
+        <item>Where are my glasses?</item>
+    </string-array>
+    <string-array name="chatter_shop">
+        <item>Hmm, interesting news.</item>
+        <item>Prices these days…</item>
+        <item>Very rare, very expensive.</item>
+    </string-array>
+    <string-array name="chatter_guest">
+        <item>What a beautiful wedding!</item>
+        <item>Cheers!</item>
+        <item>Haha, oh really?</item>
+        <item>Is that cake for us?</item>
+    </string-array>
+    <string-array name="chatter_parent">
+        <item>Where\'s the tape?</item>
+        <item>Ho ho ho!</item>
+        <item>One more present…</item>
+    </string-array>
+</resources>

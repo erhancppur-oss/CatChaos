@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CatChaos" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#FF8F00</item>
+        <item name="colorPrimaryDark">#5D2E0C</item>
+        <item name="colorAccent">#00897B</item>
+        <item name="android:windowBackground">@drawable/bg_menu</item>
+        <item name="android:statusBarColor">#5D2E0C</item>
+        <item name="android:navigationBarColor">#5D2E0C</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

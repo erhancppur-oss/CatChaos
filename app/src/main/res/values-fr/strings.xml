@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Fais tout tomber… quand personne ne regarde !</string>
+    <string name="play">Jouer</string>
+    <string name="levels">Niveaux</string>
+    <string name="shop">Boutique à chats</string>
+    <string name="settings">Paramètres</string>
+    <string name="back">Retour</string>
+    <string name="start">C\'est parti !</string>
+    <string name="level_n">Niveau %d</string>
+    <string name="level_locked">Termine d\'abord le niveau précédent !</string>
+    <string-array name="world_names">
+        <item>Salon</item>
+        <item>Cuisine</item>
+        <item>Bureau à domicile</item>
+        <item>Chambre</item>
+        <item>Le salon de Mamie</item>
+        <item>Boutique d\'antiquités</item>
+        <item>Salle de mariage</item>
+        <item>Réveillon de Noël</item>
+    </string-array>
+    <string-array name="owner_hints">
+        <item>Il est collé à son téléphone… mais il te surveille de temps en temps.</item>
+        <item>Le chef se retourne quand le minuteur sonne !</item>
+        <item>Visio ! Elle jette un œil entre deux phrases.</item>
+        <item>Chut, il dort. Les gros fracas remplissent sa jauge de sommeil… et le réveillent !</item>
+        <item>Mamie tricote, mais elle a l\'oreille très fine.</item>
+        <item>L\'antiquaire guette par-dessus son journal. Tout ici est hors de prix !</item>
+        <item>Deux invités surveillent. Double danger !</item>
+        <item>Papa emballe les cadeaux. Ne te fais pas prendre le soir de Noël !</item>
+    </string-array>
+    <string name="goal_target">Cause %s de dégâts</string>
+    <string name="goal_treasure">Casse le ✨ trésor</string>
+    <string name="goal_combo">Fais un combo x%d</string>
+    <string name="goal_break">Casse %d objets</string>
+    <string name="goal_stealth">Garde la jauge 👁 sous la moitié</string>
+    <string name="goal_speed">Atteins l\'objectif avec %d s d\'avance</string>
+    <string name="hint_doorbell">🔔 On peut sonner à la porte : chaos gratuit !</string>
+    <string name="go">GO !</string>
+    <string name="combo">COMBO</string>
+    <string name="spotted">REPÉRÉ !</string>
+    <string name="freeze">STOP</string>
+    <string name="hidden">Caché – personne ne te voit</string>
+    <string name="abil_zoomies">Sprint fou</string>
+    <string name="abil_sweep">Coup de queue</string>
+    <string name="abil_cute">Miaou mignon</string>
+    <string name="new_skill">✨ Nouveau pouvoir !</string>
+    <string name="skill_zoomies">cours super vite pendant quelques secondes.</string>
+    <string name="skill_sweep">balaie d\'un coup tout ce qui est près de toi !</string>
+    <string name="skill_cute">fais fondre le cœur du maître : les soupçons baissent.</string>
+    <string name="tip_tap">Touche un objet : ton chat le fera tomber !</string>
+    <string name="tip_freeze">Le maître se retourne ! Touche STOP ou le chat !</string>
+    <string name="tip_hide">Astuce : cache-toi dans le carton, personne ne t\'y voit.</string>
+    <string name="paused">Pause</string>
+    <string name="resume">Reprendre</string>
+    <string name="restart">Recommencer</string>
+    <string name="next">Niveau suivant</string>
+    <string name="retry">Réessayer</string>
+    <string name="win_title">Chaos parfait !</string>
+    <string name="lose_caught">Pris la patte dans le sac !</string>
+    <string name="lose_time">Pas assez de chaos…</string>
+    <string name="damage">Dégâts</string>
+    <string name="fish_earned">+%d 🐟</string>
+    <string name="ad_revive">📺 Un appel ! Continuer</string>
+    <string name="ad_time">📺 +10 secondes</string>
+    <string name="ad_double">📺 Double poissons (+%d)</string>
+    <string name="ad_not_ready">La pub n\'est pas encore prête, réessaie dans un instant.</string>
+    <string name="shop_cats">Chats</string>
+    <string name="shop_hats">Chapeaux</string>
+    <string name="owned">Acheté</string>
+    <string name="selected">✔ Choisi</string>
+    <string name="not_enough">Pas assez de poissons ! Joue d\'autres niveaux.</string>
+    <string name="free_fish">📺 100 🐟 gratuits</string>
+    <string name="free_fish_wait">Poissons gratuits dans %d min</string>
+    <string-array name="cat_names">
+        <item>Roux</item>
+        <item>Smoking</item>
+        <item>Siamois</item>
+        <item>Tricolore</item>
+        <item>Ninja</item>
+        <item>Gros Matou</item>
+        <item>Sphynx</item>
+        <item>Persan</item>
+    </string-array>
+    <string-array name="cat_desc">
+        <item>Le fauteur de troubles classique.</item>
+        <item>Costume chic, miaou mignon.</item>
+        <item>Rapide sur ses pattes.</item>
+        <item>Chanceux : +30 % de poissons.</item>
+        <item>Discret : bien plus dur à repérer.</item>
+        <item>Pattes lourdes : pousse plus fort.</item>
+        <item>Le chat le plus rapide.</item>
+        <item>Tout doux : le Miaou mignon le plus fort.</item>
+    </string-array>
+    <string-array name="hat_names">
+        <item>Sans chapeau</item>
+        <item>Nœud</item>
+        <item>Chapeau de fête</item>
+        <item>Couronne</item>
+        <item>Chapeau de pirate</item>
+        <item>Bandeau ninja</item>
+        <item>Bonnet de Noël</item>
+        <item>Toque de chef</item>
+        <item>Lunettes de soleil</item>
+        <item>Chapeau de magicien</item>
+    </string-array>
+    <string name="set_music">Musique</string>
+    <string name="set_sfx">Effets sonores</string>
+    <string name="set_voice">Voix du maître</string>
+    <string name="set_bubbles">Bulles de dialogue</string>
+    <string name="set_vibration">Vibration</string>
+    <string name="set_language">Langue</string>
+    <string name="lang_system">Langue du système</string>
+    <string name="test_voice">🔊 Tester les voix</string>
+    <string name="install_voice">Installer les données vocales</string>
+    <string name="set_privacy_options">Options de confidentialité</string>
+    <string name="set_privacy_policy">Politique de confidentialité</string>
+    <string name="set_credits">Crédits sonores</string>
+    <string-array name="say_alert"><item>Hm ?</item><item>Qu\'est-ce qu\'il fabrique, ce chat…</item><item>Hein ?</item><item>Hmm…</item></string-array>
+    <string-array name="say_innocent"><item>Gentil minou…</item><item>Oh, si innocent.</item><item>Hmm. Tout va bien.</item><item>Quel chat adorable.</item></string-array>
+    <string-array name="say_mess"><item>Qui a fait ça ?!</item><item>Pas encore !</item><item>Mes affaires !!</item><item>Qu\'est-ce qui s\'est passé ici ?!</item><item>C\'était TOI ?</item></string-array>
+    <string-array name="say_caught"><item>VILAIN CHAT !</item><item>JE T\'AI VU !</item><item>Hé ! Arrête !</item><item>Je t\'ai eu !</item></string-array>
+    <string-array name="say_ouch"><item>AÏE !</item><item>Aïe, ma tête !</item><item>Aaah !</item></string-array>
+    <string-array name="say_cute"><item>Ooh, trop mignon !</item><item>Qui c\'est le gentil minou ?</item><item>Je ne peux pas t\'en vouloir.</item></string-array>
+    <string-array name="say_doorbell"><item>J\'arrive !</item><item>Oh, la porte !</item><item>Une minute !</item></string-array>
+    <string-array name="say_back"><item>Je suis revenu !</item><item>Bon, où en étais-je…</item></string-array>
+    <string-array name="say_fake"><item>Bof, rien.</item><item>Laisse tomber.</item></string-array>
+    <string-array name="say_heard"><item>C\'était quoi ce bruit ?!</item><item>Quelque chose s\'est cassé ?</item><item>Hein ?! C\'était quoi ?</item></string-array>
+    <string-array name="say_wake"><item>Quoi ?! Qui est là ?</item><item>Hein ? J\'ai entendu quelque chose !</item></string-array>
+    <string-array name="say_call"><item>Allô ? Ah, salut maman !</item><item>Allô ? Oui, je peux parler.</item></string-array>
+    <string-array name="say_win"><item>Quel désastre…</item></string-array>
+    <string-array name="chatter_phone"><item>Haha, regarde cette vidéo !</item><item>Mdr.</item><item>Encore un épisode…</item><item>Oh, des soldes !</item></string-array>
+    <string-array name="chatter_chef"><item>Encore un peu de sel…</item><item>Mmm, ça sent bon !</item><item>Où est le poivre ?</item><item>Presque prêt…</item></string-array>
+    <string-array name="chatter_worker"><item>Vous m\'entendez ?</item><item>Ton micro est coupé !</item><item>On y revient plus tard.</item><item>Diapo suivante, s\'il vous plaît.</item></string-array>
+    <string-array name="chatter_sleeper"><item>Zzz…</item></string-array>
+    <string-array name="chatter_grandma"><item>Une maille à l\'endroit, deux à l\'envers…</item><item>Quelle jolie écharpe.</item><item>Où sont mes lunettes ?</item></string-array>
+    <string-array name="chatter_shop"><item>Hmm, intéressant.</item><item>Les prix de nos jours…</item><item>Très rare, très cher.</item></string-array>
+    <string-array name="chatter_guest"><item>Quel beau mariage !</item><item>Santé !</item><item>Haha, vraiment ?</item><item>Ce gâteau est pour nous ?</item></string-array>
+    <string-array name="chatter_parent"><item>Où est le scotch ?</item><item>Ho ho ho !</item><item>Encore un cadeau…</item></string-array>
+</resources>
