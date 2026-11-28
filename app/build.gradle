@@ -45,10 +45,10 @@ android {
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             // Real AdMob ids (AdMob > Apps > Cat Chaos). Can be overridden with -PADMOB_* properties.
-            manifestPlaceholders = [admobAppId: (findProperty('ADMOB_APP_ID') ?: 'ca-app-pub-3940256099942544~3347511713')]
-            buildConfigField 'String', 'AD_BANNER', "\"${findProperty('ADMOB_BANNER') ?: 'ca-app-pub-3940256099942544/6300978111'}\""
-            buildConfigField 'String', 'AD_INTERSTITIAL', "\"${findProperty('ADMOB_INTERSTITIAL') ?: 'ca-app-pub-3940256099942544/1033173712'}\""
-            buildConfigField 'String', 'AD_REWARDED', "\"${findProperty('ADMOB_REWARDED') ?: 'ca-app-pub-3940256099942544/5224354917'}\""
+            manifestPlaceholders = [admobAppId: (findProperty('ADMOB_APP_ID') ?: 'ca-app-pub-1210933263813150~5610532165')]
+            buildConfigField 'String', 'AD_BANNER', "\"${findProperty('ADMOB_BANNER') ?: 'ca-app-pub-1210933263813150/6324848035'}\""
+            buildConfigField 'String', 'AD_INTERSTITIAL', "\"${findProperty('ADMOB_INTERSTITIAL') ?: 'ca-app-pub-1210933263813150/9645466747'}\""
+            buildConfigField 'String', 'AD_REWARDED', "\"${findProperty('ADMOB_REWARDED') ?: 'ca-app-pub-1210933263813150/9365944341'}\""
             if (keystorePropsFile.exists()) {
                 signingConfig signingConfigs.release
             }

@@ -25,7 +25,7 @@ $env:JAVA_HOME="C:\Program Files\Android\Android Studio\jbr"
 
 ## Before publishing
 1. **Signing key** – `upload.jks` + `keystore.properties` (git-ignored) are the same upload key used for Bubblant. Keep a backup. Enroll in *Play App Signing* with the first upload.
-2. **AdMob ids** – put the real app id and the three ad unit ids into `app/build.gradle` (release block) or pass `-PADMOB_APP_ID=… -PADMOB_BANNER=… -PADMOB_INTERSTITIAL=… -PADMOB_REWARDED=…`. Debug builds always use Google's test ids.
+2. **AdMob ids** – done: app *Cat Chaos* (`ca-app-pub-1210933263813150~5610532165`) with Banner, Interstitial and Rewarded units, wired into release builds in `app/build.gradle`. After publishing, link the Play Store listing in AdMob (Apps → Cat Chaos → Add store). Can be overridden with `-PADMOB_APP_ID=… -PADMOB_BANNER=… -PADMOB_INTERSTITIAL=… -PADMOB_REWARDED=…`. Debug builds always use Google's test ids.
 3. **Privacy policy** – GitHub Pages from `/docs`: `https://erhancppur-oss.github.io/CatChaos/privacy.html` (already referenced in Settings).
 4. Play Console: content rating, *Contains ads = Yes*, Data safety (advertising ID via AdMob), target audience 13+. Listing texts in `store/listing.md`, art in `store/`.
 5. Bump `versionCode` for every upload.
