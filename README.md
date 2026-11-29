@@ -14,6 +14,13 @@ A casual Android game: you are a mischievous cat knocking the humans' things off
 - **Languages**: English (default), Türkçe, Español, Deutsch, Français, Português – selectable in Settings.
 - **AdMob**: banner on menus only, rewarded ads (continue after being caught / +10 s / double fish / free fish), interstitial at most every 3rd level end (≥75 s apart, never in levels 1–3). Google UMP consent form.
 
+## What's new in 1.1.0
+- Owner voice is selectable (Settings → Choose voice), with a voice style (Lively by default, Natural, Calm).
+- **Anger meter**: every crash makes the owner angrier; they check more often, turn faster and their voice gets higher and faster until they panic.
+- **New dangers**: sneaky peeks through a hand mirror, phone camera, webcam or a shiny reflection (from level 6), a napping **dog** that barks if it sees you, and a sweeping **security camera**.
+- Harder difficulty curve (shorter breaks, quicker turns, higher targets); levels 1–3 stay gentle.
+- Shop: 16 cats (new: Cow Cat, Lilac, Russian Blue, Bengal, Scottish Fold, Maine Coon, Ragdoll, Galaxy) and 18 hats.
+
 ## Build
 Requirements: Android Studio (bundled JDK) and Android SDK 36.
 
@@ -37,7 +44,7 @@ adb shell am start -n com.maximasoft.catchaos/com.catchaos.game.IconExportActivi
 ```
 
 ## Sound credits (Wikimedia Commons)
-MeowUSA.wav – SalomeCzapiewski (CC0) · Meow of a Siamese cat – freemaster2 (CC0) · Socks Clinton meow – public domain · Weibliche Britisch Kurzhaar will Futter – PantheraLeo1359531 (CC BY 4.0) · Cat hissing – Zabuhailo (CC0) · Young man snoring – TONY LU (CC BY-SA 4.0) · Cri Wilhelm – Joseph SARDIN (CC0) · Short clip of girl laughing – lmbubec (CC0) · approx-800-laugh-1 – lonemonk (CC BY 3.0) · Laugh.wav – Abduhlamidala (CC BY-SA 4.0) · Glass breaking – Gravity Sound (CC BY 4.0) · ahhh – UncleSigmund (CC0). Recordings were trimmed and normalised (`app/src/main/assets/sfx`).
+MeowUSA.wav – SalomeCzapiewski (CC0) · Meow of a Siamese cat – freemaster2 (CC0) · Socks Clinton meow – public domain · Weibliche Britisch Kurzhaar will Futter – PantheraLeo1359531 (CC BY 4.0) · Cat hissing – Zabuhailo (CC0) · Young man snoring – TONY LU (CC BY-SA 4.0) · Cri Wilhelm – Joseph SARDIN (CC0) · Short clip of girl laughing – lmbubec (CC0) · approx-800-laugh-1 – lonemonk (CC BY 3.0) · Laugh.wav – Abduhlamidala (CC BY-SA 4.0) · Glass breaking, Woof 2 – Gravity Sound (CC BY 4.0) · ahhh – UncleSigmund (CC0). Recordings were trimmed and normalised (`app/src/main/assets/sfx`).
 
 ## Project layout
 ```

@@ -33,6 +33,10 @@ public final class GameWorld {
         void onSpotted(float amount);
         void onCountdown(int n);
         void onEnd(int phase);
+        void onPeekWarn(Owner o);
+        void onDogWake(Dog d);
+        void onBark(Dog d);
+        void onAnger(int level);
     }
 
     public final LevelSpec spec;
@@ -65,6 +69,12 @@ public final class GameWorld {
     private Item pendingItem;
     public boolean revived;
     public float shake;
+    /** How upset the owners are (0..1). Grows with every crash; makes them check more often and panic. */
+    public float anger;
+    public int angerLevel;
+    public Dog dog;
+    public Cctv cctv;
+    public boolean cctvSees;
     private float meowT;
 
     public GameWorld(LevelSpec spec, Breed breed, int unlockedLevel, Events events) {
@@ -88,6 +98,26 @@ public final class GameWorld {
             Room.Spot s = room.spots.get(i);
             float first = (spec.number <= 2 ? 6.5f : spec.distractMax * 0.8f) + i * 2.3f;
             owners.add(new Owner(spec.ownerType, s, (int) ((spec.number + i * 3) % 4), spec, new Random(orng.nextLong()), first));
+        }
+        if (spec.dog) {
+            boolean ownerRight = room.spots.get(0).cx() > Room.W / 2;
+            float dx = room.spots.size() > 1 ? Room.W / 2 : (ownerRight ? room.floorWalkMax() - 110 : room.floorWalkMin() + 110);
+            // closest free floor spot to the preferred one: not on a hiding spot, fireplace or tree, fully on screen
+            float best = dx, bestD = 1e9f;
+            for (float px = room.floorWalkMin() + 140; px <= room.floorWalkMax() - 140; px += 20) {
+                boolean clash = false;
+                for (Room.Hide h : room.hides) if (Math.abs(h.cx() - px) < 140) clash = true;
+                for (Room.Furniture f : room.furniture) if ((f.kind == Room.MANTEL || f.kind == Room.TREE) && px > f.x - 120 && px < f.x + f.w + 120) clash = true;
+                if (!clash && Math.abs(px - dx) < bestD) { bestD = Math.abs(px - dx); best = px; }
+            }
+            dx = best;
+            dog = new Dog(dx, ownerRight ? -1 : 1, spec.difficulty, new Random(spec.seed + 99));
+        }
+        if (spec.cctv) {
+            boolean ownerRight = room.spots.get(0).cx() > Room.W / 2;
+            float mx = ownerRight ? Room.W - 70 : 70;
+            float far = ownerRight ? 60 : Room.W - 60, mid = ownerRight ? Room.W * 0.55f : Room.W * 0.45f;
+            cctv = new Cctv(mx, 250, far, Room.FLOOR - 40, mid, 480, 9f - 2f * spec.difficulty);
         }
         abilityUnlocked[ABIL_ZOOMIES] = unlockedLevel >= LevelSpec.ZOOMIES_LEVEL || spec.number >= LevelSpec.ZOOMIES_LEVEL;
         abilityUnlocked[ABIL_SWEEP] = unlockedLevel >= LevelSpec.SWEEP_LEVEL || spec.number >= LevelSpec.SWEEP_LEVEL;
@@ -376,6 +406,17 @@ public final class GameWorld {
         updateItems(dt);
 
         boolean anyWatching = false;
+        anger = Math.max(0, anger - 0.008f * dt);
+        if (dog != null && dog.update(dt, cat, events)) {
+            events.onBark(dog);
+            anger = Math.min(1f, anger + 0.06f);
+            suspicion = Math.max(suspicion, Math.min(0.9f, suspicion + 0.15f));
+            for (Owner o : owners) {
+                int s = o.dogBark();
+                if (s >= 0) events.onSay(o, s);
+            }
+        }
+        if (cctv != null) cctv.update(dt);
         for (Owner o : owners) {
             int say = o.update(dt, this);
             if (say >= 0) events.onSay(o, say);
@@ -384,6 +425,7 @@ public final class GameWorld {
                 if (o.watchedFresh) {
                     o.watchedFresh = false;
                     if (messSinceWatch > 0) {
+                        anger = Math.min(1f, anger + Math.min(0.25f, 0.05f * messSinceWatch));
                         float add = Math.min(0.28f, 0.06f * messSinceWatch);
                         if (suspicion + add > 0.85f) add = Math.max(0, 0.85f - suspicion);
                         suspicion += add;
@@ -399,14 +441,21 @@ public final class GameWorld {
         if (anyWatching) messSinceWatch = 0;
 
         // suspicion
-        if (anyWatching) {
+        cctvSees = cctv != null && !cat.hidden && cctv.covers(cat.x, cat.y - 45 * cat.size());
+        if (cctv != null) cctv.sees = cctvSees;
+        boolean camCatch = cctvSees && cat.acting();
+        if (anyWatching || camCatch) {
             float rate = 0f;
-            if (cat.acting() && !cat.hidden) rate += 1.15f * cat.breed.stealth * (0.75f + 0.55f * spec.difficulty);
+            if (anyWatching && cat.acting() && !cat.hidden) rate += 1.3f * cat.breed.stealth * (0.8f + 0.7f * spec.difficulty);
+            if (camCatch) rate += 0.55f * cat.breed.stealth;
             for (Item it : items) {
                 if ((it.state == Item.FALLING || it.state == Item.SLIDING) && it.age < 1.2f) { rate += 0.5f; break; }
             }
             if (rate > 0) {
-                suspicion += rate * dt;
+                // the camera alone can make things tense, but only the owner's own eyes can catch the cat
+                float cap = anyWatching ? 2f : 0.9f;
+                if (suspicion < cap) suspicion = Math.min(cap, suspicion + rate * dt);
+                anger = Math.min(1f, anger + rate * dt * 0.25f);
                 spottedFlash = 0.25f;
                 events.onSpotted(rate * dt);
             } else {
@@ -416,6 +465,12 @@ public final class GameWorld {
             suspicion = Math.max(0, suspicion - 0.035f * dt);
         }
         maxSuspicion = Math.max(maxSuspicion, suspicion);
+        int lvl = anger >= 0.85f ? 3 : anger >= 0.6f ? 2 : anger >= 0.3f ? 1 : 0;
+        if (lvl > angerLevel) {
+            angerLevel = lvl;
+            events.onAnger(lvl);
+            for (Owner o : owners) if (o.present()) { events.onSay(o, Owner.SAY_PANIC); break; }
+        } else if (lvl < angerLevel - 1) angerLevel = lvl + 1;
         if (suspicion >= 1f) {
             suspicion = 1f;
             phase = CAUGHT;
@@ -746,6 +801,9 @@ public final class GameWorld {
             if (!it.scored) score(it, it.value());
             it.scored = true;
             shake = Math.min(1f, shake + 0.25f + it.type.mass * 0.12f);
+            boolean someoneAwake = false;
+            for (Owner o : owners) if (o.present() && !(o.sleeper() && o.state == Owner.DISTRACTED)) someoneAwake = true;
+            if (someoneAwake) anger = Math.min(1f, anger + 0.035f + Math.min(0.08f, it.value() / 6000f));
             events.onBreak(it, s, impact);
             noise(it.type.mat.noise * Math.min(1.3f, impact / 1200f + 0.4f));
             return;

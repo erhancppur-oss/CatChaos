@@ -86,6 +86,14 @@
         <item>Tombul</item>
         <item>Sfenks</item>
         <item>İran</item>
+        <item>İnek Kedi</item>
+        <item>Lila</item>
+        <item>Rus Mavisi</item>
+        <item>Bengal</item>
+        <item>Scottish Fold</item>
+        <item>Maine Coon</item>
+        <item>Ragdoll</item>
+        <item>Galaksi</item>
     </string-array>
     <string-array name="cat_desc">
         <item>Klasik baş belası.</item>
@@ -96,6 +104,14 @@
         <item>Ağır patiler: daha güçlü iter.</item>
         <item>En hızlı kedi.</item>
         <item>Pofuduk: en güçlü Tatlı Miyav.</item>
+        <item>Möö! Biraz şanslı.</item>
+        <item>Pastel tekir, tatlı miyav.</item>
+        <item>Sessiz patiler: fark edilmesi zor.</item>
+        <item>Vahşi benekler: süper hızlı.</item>
+        <item>Katlanmış kulaklar: tatlı ve şanslı.</item>
+        <item>Dev pamuk: güçlü iter.</item>
+        <item>Sarılgan: en iyi Tatlı Miyav.</item>
+        <item>Kozmik kedi: her şeyde iyi.</item>
     </string-array>
     <string-array name="hat_names">
         <item>Şapkasız</item>
@@ -108,6 +124,14 @@
         <item>Aşçı şapkası</item>
         <item>Güneş gözlüğü</item>
         <item>Büyücü şapkası</item>
+        <item>Bere</item>
+        <item>Çiçek tacı</item>
+        <item>Kulaklık</item>
+        <item>Kovboy şapkası</item>
+        <item>Silindir şapka</item>
+        <item>Hale</item>
+        <item>Şeytan boynuzları</item>
+        <item>Tek boynuz</item>
     </string-array>
 
     <string name="set_music">Müzik</string>
@@ -229,4 +253,19 @@
         <item>Ho ho ho!</item>
         <item>Bir hediye daha…</item>
     </string-array>
+
+    <!-- v1.1 -->
+    <string name="set_voice_style">Ses tarzı</string>
+    <string-array name="voice_styles"><item>Canlı</item><item>Doğal</item><item>Sakin</item></string-array>
+    <string name="set_voice_pick">Ses seçimi</string>
+    <string name="voice_auto">Otomatik (en iyi ses)</string>
+    <string name="voice_n">Ses %d</string>
+    <string name="tip_peek">Dikkat! Aynadan ya da kameradan da bakabilirler!</string>
+    <string name="tip_dog">Şşş! Köpeği uyandırma – seni görürse havlar!</string>
+    <string name="tip_cam">Güvenlik kamerası! Işık konisinin içinde hareket etme.</string>
+    <string name="hint_peek">🪞 Sinsi bakışlar: Aynadan ya da kameradan seni izleyebilirler!</string>
+    <string name="hint_dog">🐶 Burada bir köpek uyuyor. Uyanıp seni görürse havlar!</string>
+    <string name="hint_cam">📹 Bir güvenlik kamerası odayı tarıyor.</string>
+    <string-array name="say_panic"><item>Eşyalarım! Yeter!</item><item>Olamaz, en sevdiğim!</item><item>Bu iş çığırından çıktı!</item><item>Artık dayanamıyorum!</item><item>AAAH! KİM YAPIYOR BUNU?!</item></string-array>
+    <string-array name="say_dog"><item>Ne oldu oğlum?</item><item>Neden havlıyorsun?</item><item>Sus! Ne gördün?</item></string-array>
 </resources>

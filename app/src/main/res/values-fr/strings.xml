@@ -81,6 +81,14 @@
         <item>Gros Matou</item>
         <item>Sphynx</item>
         <item>Persan</item>
+        <item>Chat vache</item>
+        <item>Lilas</item>
+        <item>Bleu russe</item>
+        <item>Bengal</item>
+        <item>Scottish Fold</item>
+        <item>Maine Coon</item>
+        <item>Ragdoll</item>
+        <item>Galaxie</item>
     </string-array>
     <string-array name="cat_desc">
         <item>Le fauteur de troubles classique.</item>
@@ -91,6 +99,14 @@
         <item>Pattes lourdes : pousse plus fort.</item>
         <item>Le chat le plus rapide.</item>
         <item>Tout doux : le Miaou mignon le plus fort.</item>
+        <item>Meuh ! Un peu chanceux.</item>
+        <item>Tigré pastel, miaou doux.</item>
+        <item>Pattes silencieuses : dur à repérer.</item>
+        <item>Taches sauvages : super rapide.</item>
+        <item>Oreilles pliées : mignon et chanceux.</item>
+        <item>Énorme boule de poils : pousse fort.</item>
+        <item>Câlin : le meilleur Miaou mignon.</item>
+        <item>Chat cosmique : bon en tout.</item>
     </string-array>
     <string-array name="hat_names">
         <item>Sans chapeau</item>
@@ -103,6 +119,14 @@
         <item>Toque de chef</item>
         <item>Lunettes de soleil</item>
         <item>Chapeau de magicien</item>
+        <item>Bonnet</item>
+        <item>Couronne de fleurs</item>
+        <item>Casque audio</item>
+        <item>Chapeau de cowboy</item>
+        <item>Haut-de-forme</item>
+        <item>Auréole</item>
+        <item>Cornes de diable</item>
+        <item>Corne de licorne</item>
     </string-array>
     <string name="set_music">Musique</string>
     <string name="set_sfx">Effets sonores</string>
@@ -137,4 +161,19 @@
     <string-array name="chatter_shop"><item>Hmm, intéressant.</item><item>Les prix de nos jours…</item><item>Très rare, très cher.</item></string-array>
     <string-array name="chatter_guest"><item>Quel beau mariage !</item><item>Santé !</item><item>Haha, vraiment ?</item><item>Ce gâteau est pour nous ?</item></string-array>
     <string-array name="chatter_parent"><item>Où est le scotch ?</item><item>Ho ho ho !</item><item>Encore un cadeau…</item></string-array>
+
+    <!-- v1.1 -->
+    <string name="set_voice_style">Style de voix</string>
+    <string-array name="voice_styles"><item>Vive</item><item>Naturelle</item><item>Calme</item></string-array>
+    <string name="set_voice_pick">Choisir la voix</string>
+    <string name="voice_auto">Automatique (meilleure voix)</string>
+    <string name="voice_n">Voix %d</string>
+    <string name="tip_peek">Attention ! Ils peuvent aussi regarder avec un miroir ou une caméra !</string>
+    <string name="tip_dog">Chut ! Ne réveille pas le chien – s\'il te voit, il aboie !</string>
+    <string name="tip_cam">Caméra de surveillance ! Ne bouge pas dans son cône de lumière.</string>
+    <string name="hint_peek">🪞 Coups d\'œil discrets : ils te voient dans un miroir ou une caméra !</string>
+    <string name="hint_dog">🐶 Un chien fait la sieste ici. S\'il se réveille et te voit, il aboie !</string>
+    <string name="hint_cam">📹 Une caméra de surveillance balaie la pièce.</string>
+    <string-array name="say_panic"><item>Mes affaires ! Arrête !</item><item>Pas mon préféré !</item><item>Ça devient incontrôlable !</item><item>Je n\'en peux plus !</item><item>AAARGH ! QUI FAIT ÇA ?!</item></string-array>
+    <string-array name="say_dog"><item>Qu\'est-ce qu\'il y a, mon chien ?</item><item>Pourquoi tu aboies ?</item><item>Silence ! Qu\'as-tu vu ?</item></string-array>
 </resources>

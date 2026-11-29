@@ -71,15 +71,20 @@ public class SettingsActivity extends AppCompatActivity {
         });
         col.addView(sp, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 48)));
 
-        col.addView(Ui.button(this, getString(R.string.test_voice), R.drawable.btn_alt, v -> {
-            if (testVoice == null) testVoice = new OwnerVoice(this, getResources().getConfiguration().getLocales().get(0));
-            String[] lines = getResources().getStringArray(R.array.say_caught);
-            v.postDelayed(() -> testVoice.say(lines[0], false, 0.95f, 1.05f, true), testVoice.isReady() ? 0 : 900);
-            SoundBank.get(this).play(SoundBank.MEOW, 0.9f);
+        // owner voice: which voice and how lively
+        col.addView(label(getString(R.string.set_voice_style)));
+        col.addView(spinner(getResources().getStringArray(R.array.voice_styles), Prefs.voiceStyle(), pos -> {
+            if (pos != Prefs.voiceStyle()) { Prefs.setVoiceStyle(pos); rebuildTestVoice(null); }
         }));
+        col.addView(label(getString(R.string.set_voice_pick)));
+        voiceSlot = new LinearLayout(this);
+        voiceSlot.setOrientation(LinearLayout.VERTICAL);
+        col.addView(voiceSlot);
+        col.addView(Ui.button(this, getString(R.string.test_voice), R.drawable.btn_alt, v -> speakTest()));
         col.addView(Ui.button(this, getString(R.string.install_voice), R.drawable.btn_alt, v -> {
             try { startActivity(new Intent(android.speech.tts.TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)); } catch (Exception ignored) {}
         }));
+        rebuildTestVoice(tv -> runOnUiThread(this::fillVoices));
 
         if (AdManager.privacyOptionsRequired()) {
             col.addView(Ui.button(this, getString(R.string.set_privacy_options), R.drawable.btn_alt, v -> AdManager.showPrivacyOptions(this)));
@@ -90,6 +95,63 @@ public class SettingsActivity extends AppCompatActivity {
         col.addView(Ui.button(this, getString(R.string.set_credits), R.drawable.btn_alt, v ->
                 new AlertDialog.Builder(this).setTitle(R.string.set_credits).setMessage(R.string.credits_text).setPositiveButton(android.R.string.ok, null).show()));
         col.addView(Ui.button(this, getString(R.string.back), v -> finish()));
+    }
+
+    private LinearLayout voiceSlot;
+    private int testLine;
+
+    private void rebuildTestVoice(OwnerVoice.ReadyListener l) {
+        if (testVoice != null) testVoice.shutdown();
+        testVoice = new OwnerVoice(this, getResources().getConfiguration().getLocales().get(0), Prefs.ownerVoice(), Prefs.voiceStyle(), l);
+    }
+
+    private void fillVoices() {
+        if (isFinishing() || testVoice == null) return;
+        voiceSlot.removeAllViews();
+        java.util.List<android.speech.tts.Voice> vs = testVoice.voices();
+        String[] names = new String[vs.size() + 1];
+        names[0] = getString(R.string.voice_auto);
+        int sel = 0;
+        for (int i = 0; i < vs.size(); i++) {
+            android.speech.tts.Voice vo = vs.get(i);
+            Boolean f = OwnerVoice.isFemale(vo);
+            String g = f == null ? "" : (f ? " ♀" : " ♂");
+            String country = vo.getLocale().getDisplayCountry(getResources().getConfiguration().getLocales().get(0));
+            names[i + 1] = getString(R.string.voice_n, i + 1) + g + (country.isEmpty() ? "" : " (" + country + ")");
+            if (vo.getName().equals(Prefs.ownerVoice())) sel = i + 1;
+        }
+        voiceSlot.addView(spinner(names, sel, pos -> {
+            String name = pos == 0 ? "" : vs.get(pos - 1).getName();
+            if (!name.equals(Prefs.ownerVoice())) {
+                Prefs.setOwnerVoice(name);
+                rebuildTestVoice(tv -> runOnUiThread(this::speakTest));
+            }
+        }));
+    }
+
+    private void speakTest() {
+        if (testVoice == null || !testVoice.isReady()) return;
+        String[] calm = getResources().getStringArray(R.array.say_innocent);
+        String[] panic = getResources().getStringArray(R.array.say_panic);
+        // alternate a calm line and a panicked one so both moods can be heard
+        if (testLine++ % 2 == 0) testVoice.say(calm[0], false, 1f, 1f, true, 0f);
+        else testVoice.say(panic[panic.length - 1], false, 1f, 1f, true, 1f);
+        SoundBank.get(this).play(SoundBank.MEOW, 0.7f);
+    }
+
+    interface PosListener { void picked(int pos); }
+
+    private Spinner spinner(String[] items, int sel, PosListener l) {
+        Spinner sp = new Spinner(this);
+        sp.setAdapter(Ui.spinnerAdapter(this, items));
+        sp.setSelection(Math.max(0, Math.min(items.length - 1, sel)), false);
+        sp.setBackgroundColor(0xFFFFFFFF);
+        sp.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) { l.picked(pos); }
+            @Override public void onNothingSelected(AdapterView<?> parent) {}
+        });
+        sp.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 48)));
+        return sp;
     }
 
     @Override

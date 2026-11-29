@@ -81,6 +81,14 @@
         <item>Gordi</item>
         <item>Esfinge</item>
         <item>Persa</item>
+        <item>Gato vaca</item>
+        <item>Lila</item>
+        <item>Azul ruso</item>
+        <item>Bengalí</item>
+        <item>Scottish Fold</item>
+        <item>Maine Coon</item>
+        <item>Ragdoll</item>
+        <item>Galaxia</item>
     </string-array>
     <string-array name="cat_desc">
         <item>El travieso clásico.</item>
@@ -91,6 +99,14 @@
         <item>Patas pesadas: empuja más fuerte.</item>
         <item>El gato más rápido.</item>
         <item>Esponjoso: el Miau tierno más fuerte.</item>
+        <item>¡Muu! Algo de suerte.</item>
+        <item>Atigrado pastel, miau dulce.</item>
+        <item>Patas silenciosas: difícil de ver.</item>
+        <item>Manchas salvajes: súper rápido.</item>
+        <item>Orejas dobladas: mono y con suerte.</item>
+        <item>Bola de pelo gigante: empuja fuerte.</item>
+        <item>Mimoso: el mejor Miau tierno.</item>
+        <item>Gato cósmico: bueno en todo.</item>
     </string-array>
     <string-array name="hat_names">
         <item>Sin sombrero</item>
@@ -103,6 +119,14 @@
         <item>Gorro de chef</item>
         <item>Gafas de sol</item>
         <item>Sombrero de mago</item>
+        <item>Gorro de lana</item>
+        <item>Corona de flores</item>
+        <item>Auriculares</item>
+        <item>Sombrero vaquero</item>
+        <item>Sombrero de copa</item>
+        <item>Aureola</item>
+        <item>Cuernos de diablo</item>
+        <item>Cuerno de unicornio</item>
     </string-array>
     <string name="set_music">Música</string>
     <string name="set_sfx">Efectos de sonido</string>
@@ -137,4 +161,19 @@
     <string-array name="chatter_shop"><item>Mmm, noticia interesante.</item><item>Los precios de hoy en día…</item><item>Muy raro, muy caro.</item></string-array>
     <string-array name="chatter_guest"><item>¡Qué boda tan bonita!</item><item>¡Salud!</item><item>Jaja, ¿en serio?</item><item>¿Esa tarta es para nosotros?</item></string-array>
     <string-array name="chatter_parent"><item>¿Dónde está el celo?</item><item>¡Jo, jo, jo!</item><item>Un regalo más…</item></string-array>
+
+    <!-- v1.1 -->
+    <string name="set_voice_style">Estilo de voz</string>
+    <string-array name="voice_styles"><item>Animada</item><item>Natural</item><item>Tranquila</item></string-array>
+    <string name="set_voice_pick">Elegir voz</string>
+    <string name="voice_auto">Automática (mejor voz)</string>
+    <string name="voice_n">Voz %d</string>
+    <string name="tip_peek">¡Cuidado! ¡También pueden mirar con un espejo o una cámara!</string>
+    <string name="tip_dog">¡Shh! No despiertes al perro: si te ve, ¡ladra!</string>
+    <string name="tip_cam">¡Cámara de seguridad! No te muevas dentro de su cono de luz.</string>
+    <string name="hint_peek">🪞 Miradas a escondidas: ¡pueden verte por un espejo o una cámara!</string>
+    <string name="hint_dog">🐶 Aquí duerme un perro. Si despierta y te ve, ¡ladra!</string>
+    <string name="hint_cam">📹 Una cámara de seguridad vigila la habitación.</string>
+    <string-array name="say_panic"><item>¡Mis cosas! ¡Basta!</item><item>¡Mi favorito no!</item><item>¡Esto se está descontrolando!</item><item>¡Ya no puedo más!</item><item>¡AAAH! ¡¿QUIÉN HACE ESTO?!</item></string-array>
+    <string-array name="say_dog"><item>¿Qué pasa, chico?</item><item>¿Por qué ladras?</item><item>¡Silencio! ¿Qué has visto?</item></string-array>
 </resources>

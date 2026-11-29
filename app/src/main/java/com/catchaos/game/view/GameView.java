@@ -49,10 +49,10 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
     public static final class Texts {
         public String go, combo, spotted, freeze, hidden, newSkill;
         public String[] abilities = new String[3];
-        public String[][] say = new String[14][];
+        public String[][] say = new String[16][];
         public String[] chatter;
         public String goal;
-        public String tipTap, tipFreeze, tipHide;
+        public String tipTap, tipFreeze, tipHide, tipPeek, tipDog, tipCam;
     }
 
     private final SurfaceHolder holder;
@@ -69,6 +69,7 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
     private final ItemPainter itemPainter = new ItemPainter();
     private final CatPainter catPainter = new CatPainter();
     private final OwnerPainter ownerPainter = new OwnerPainter();
+    private final DogPainter dogPainter = new DogPainter();
     private Fx fx;
     private Bitmap bg;
     private int bgW, bgH;
@@ -123,6 +124,8 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
         ended = false;
         tip = w.spec.number == 1 ? texts.tipTap : null;
         tipT = tip != null ? 6f : 0;
+        if (tip == null && w.dog != null && !Prefs.seen("tip_dog")) { Prefs.setSeen("tip_dog"); tip = texts.tipDog; tipT = 6f; }
+        else if (tip == null && w.cctv != null && !Prefs.seen("tip_cam")) { Prefs.setSeen("tip_cam"); tip = texts.tipCam; tipT = 6f; }
     }
 
     // ---- demo mode (animated menu background) ----
@@ -163,7 +166,8 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
         }
         if (!bot) world.suspicion = Math.min(world.suspicion, 0.5f);
         boolean danger = false;
-        for (Owner o : world.owners) if (o.state == Owner.ALERT || o.watching()) danger = true;
+        for (Owner o : world.owners) if (o.state == Owner.ALERT || o.state == Owner.PEEK_WARN || o.watching()) danger = true;
+        if (world.dog != null && world.dog.state != com.catchaos.game.engine.Dog.SLEEP) danger = true;
         if (danger) { world.cat.freeze(); return; }
         demoT -= dt;
         if (demoT <= 0 && !world.cat.busy()) {
@@ -295,7 +299,7 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
         lastSpottedSound -= dt;
         // tension for the music
         float tension = 0;
-        for (Owner o : world.owners) if (o.state == Owner.ALERT || o.watching()) tension = 1;
+        for (Owner o : world.owners) if (o.state == Owner.ALERT || o.state == Owner.PEEK_WARN || o.watching()) tension = 1;
         if (world.timeLeft < 10 && world.phase == GameWorld.PLAYING) tension = Math.max(tension, 0.7f);
         if (!demo) AudioEngine.get().setTension(tension);
         // snoring
@@ -435,7 +439,9 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
             bubbleText[idx] = line;
             bubbleT[idx] = group == Owner.SAY_CHATTER ? 1.8f : 2.2f;
         }
-        boolean urgent = group == Owner.SAY_CAUGHT || group == Owner.SAY_OUCH || group == Owner.SAY_MESS || group == Owner.SAY_HEARD || group == Owner.SAY_WAKE;
+        boolean urgent = group == Owner.SAY_CAUGHT || group == Owner.SAY_OUCH || group == Owner.SAY_MESS || group == Owner.SAY_HEARD
+                || group == Owner.SAY_WAKE || group == Owner.SAY_PANIC || group == Owner.SAY_DOG;
+        if (group == Owner.SAY_PANIC && world.angerLevel >= 3) smp(rnd.nextBoolean() ? SoundBank.SCREAM2 : SoundBank.AHHH, 0.9f);
         boolean speak = group != Owner.SAY_CHATTER || rnd.nextFloat() < 0.5f;
         if (group == Owner.SAY_CHATTER && (o.type == LevelSpec.OWNER_PHONE || o.type == LevelSpec.OWNER_GUEST) && o.laughT > 0) {
             boolean female = OwnerPainter.look(o.type, o.variant, idx == 1).female;
@@ -448,8 +454,42 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
             OwnerPainter.Look lk = OwnerPainter.look(o.type, o.variant, idx == 1);
             float pitch = o.type == LevelSpec.OWNER_GRANDMA ? 1.2f : (o.type == LevelSpec.OWNER_SHOPKEEPER ? 0.8f : (lk.female ? 1.08f : 0.92f));
             float rate = o.type == LevelSpec.OWNER_GRANDMA || o.type == LevelSpec.OWNER_SHOPKEEPER ? 0.9f : (urgent ? 1.15f : 1.02f);
-            voice.say(line, lk.female, pitch, rate, urgent);
+            voice.say(line, lk.female, pitch, rate, urgent, world.anger);
         }
+    }
+
+    @Override
+    public void onPeekWarn(Owner o) {
+        if (demo || tx == null) return;
+        snd(Sfx.CLINK, 0.9f);
+        snd(Sfx.WARN, 0.5f);
+        if (!Prefs.seen("tip_peek") && tx.tipPeek != null) {
+            Prefs.setSeen("tip_peek");
+            tip = tx.tipPeek;
+            tipT = 4f;
+        }
+    }
+
+    @Override
+    public void onDogWake(com.catchaos.game.engine.Dog d) {
+        snd(Sfx.BOING, 0.25f);
+    }
+
+    @Override
+    public void onBark(com.catchaos.game.engine.Dog d) {
+        smp(SoundBank.BARK, 1f);
+        if (!demo) {
+            postDelayed(() -> smp(SoundBank.BARK, 0.95f), 260);
+            postDelayed(() -> smp(SoundBank.BARK, 0.9f), 560);
+        }
+        vibrate(120, 200);
+        world.shake = Math.min(1f, world.shake + 0.3f);
+    }
+
+    @Override
+    public void onAnger(int level) {
+        snd(Sfx.WARN, 0.8f);
+        vibrate(60 + level * 40, 150 + level * 30);
     }
 
     @Override
@@ -611,8 +651,10 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
             ownerPainter.drawPerson(c, o, time, i == 1);
             ownerPainter.drawFront(c, o);
         }
+        if (g.dog != null) dogPainter.draw(c, g.dog, time);
         // cat
         drawCat(c);
+        if (g.cctv != null) dogPainter.drawCctv(c, g.cctv, time);
         // falling items on top
         for (Item it : g.items) if (it.alive() && it.state == Item.FALLING) itemPainter.draw(c, it, time);
         fx.draw(c);
@@ -714,7 +756,9 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
         if (o.sleeper()) hy -= o.face * 140;
         hx = Math.max(90, Math.min(Room.W - 90, hx));
         // status icon
-        if (o.state == Owner.ALERT && !o.fake || o.state == Owner.ALERT) {
+        if (o.state == Owner.PEEK_WARN || o.state == Owner.PEEK) {
+            dogPainter.drawDevice(c, o.peekDevice(), hx, hy, time, o.state == Owner.PEEK);
+        } else if (o.state == Owner.ALERT && !o.fake || o.state == Owner.ALERT) {
             float k = 1f + (float) Math.sin(time * 18) * 0.12f;
             p.setColor(0xFFFFD600);
             c.drawCircle(hx, hy, 34 * k, p);
@@ -775,7 +819,7 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
         float bh = l2 == null ? 64 : 104;
         float bw = tw + 44;
         float bx = Math.max(bw / 2 + 10, Math.min(Room.W - bw / 2 - 10, x + dir * 40));
-        float top = Math.max(-offY / scale + 260 / scale * density, y - bh);
+        float top = Math.max(-offY / scale + 300 / scale * density, y - bh);
         int alpha = (int) (255 * a);
         p.setColor(Gfx.alpha(0x33000000, (int) (60 * a)));
         Gfx.rrect(c, p, bx - bw / 2 + 5, top + 6, bx + bw / 2 + 5, top + bh + 6, 30);
@@ -894,6 +938,37 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
             rf.set(mL, ey - dp(6), mL + (mR - mL) * sus, ey + dp(6));
             c.drawRoundRect(rf, dp(6), dp(6), p);
         }
+        // anger meter: the owner's mood, from calm to total panic
+        float aTop = sTop + dp(40);
+        pill(c, sL, aTop, sR, aTop + dp(30), 0xEE3E2723);
+        float fx0 = sL + dp(22), fy0 = aTop + dp(15), fr = dp(11);
+        float an = g.anger;
+        p.setColor(Gfx.mix(0xFFFFE082, 0xFFFF1744, an));
+        c.drawCircle(fx0, fy0, fr, p);
+        p.setColor(0xFF3E2723);
+        s.setColor(0xFF3E2723);
+        s.setStrokeWidth(dp(1.8f));
+        c.drawCircle(fx0 - fr * 0.35f, fy0 - fr * 0.1f, dp(1.6f), p);
+        c.drawCircle(fx0 + fr * 0.35f, fy0 - fr * 0.1f, dp(1.6f), p);
+        c.drawLine(fx0 - fr * 0.6f, fy0 - fr * 0.45f - an * fr * 0.2f, fx0 - fr * 0.15f, fy0 - fr * 0.3f + an * fr * 0.15f, s);
+        c.drawLine(fx0 + fr * 0.6f, fy0 - fr * 0.45f - an * fr * 0.2f, fx0 + fr * 0.15f, fy0 - fr * 0.3f + an * fr * 0.15f, s);
+        rf.set(fx0 - fr * 0.4f, fy0 + fr * 0.25f, fx0 + fr * 0.4f, fy0 + fr * 0.65f);
+        c.drawArc(rf, an > 0.5f ? 200 : 20, 140, false, s);
+        float aL = fx0 + dp(20), aR = sR - dp(12);
+        p.setColor(0x55FFFFFF);
+        rf.set(aL, fy0 - dp(5), aR, fy0 + dp(5));
+        c.drawRoundRect(rf, dp(5), dp(5), p);
+        if (an > 0.005f) {
+            p.setColor(Gfx.mix(0xFFFFB300, 0xFFD50000, an));
+            float shakeX = g.angerLevel >= 3 ? (float) Math.sin(time * 40) * dp(1.5f) : 0;
+            rf.set(aL + shakeX, fy0 - dp(5), aL + shakeX + (aR - aL) * an, fy0 + dp(5));
+            c.drawRoundRect(rf, dp(5), dp(5), p);
+        }
+        for (float mk : new float[]{0.3f, 0.6f, 0.85f}) {
+            p.setColor(0x88FFFFFF);
+            c.drawRect(aL + (aR - aL) * mk - dp(1), fy0 - dp(5), aL + (aR - aL) * mk + dp(1), fy0 + dp(5), p);
+        }
+
         // goal chip
         if (tx.goal != null) {
             boolean done = g.goalDone(), failed = g.goalFailed();
@@ -914,7 +989,7 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
         // combo
         if (comboShow > 0 && comboShown >= 2) {
             float sc = 1f + Math.max(0, comboShow - 1.1f) * 2f;
-            text(c, tx.combo + " x" + comboShown, w / 2f, sTop + dp(80), dp(34) * sc, 0xFFFFD600, Paint.Align.CENTER, true);
+            text(c, tx.combo + " x" + comboShown, w / 2f, sTop + dp(112), dp(34) * sc, 0xFFFFD600, Paint.Align.CENTER, true);
         }
 
         // spotted vignette
@@ -931,7 +1006,9 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
             for (int i = 0; i < 3; i++) if (g.abilityUnlocked[i]) abilityButton(c, i);
             // freeze button
             boolean warn = false;
-            for (Owner o : g.owners) if (o.state == Owner.ALERT || o.watching()) warn = true;
+            for (Owner o : g.owners) if (o.state == Owner.ALERT || o.state == Owner.PEEK_WARN || o.watching()) warn = true;
+            if (g.dog != null && g.dog.state != com.catchaos.game.engine.Dog.SLEEP) warn = true;
+            if (g.cctvSees) warn = true;
             float pulse = warn ? 1f + (float) Math.sin(time * 16) * 0.06f : 1f;
             RectF fb = freezeBtn;
             float cx = fb.centerX(), cy = fb.centerY(), hw = fb.width() / 2 * pulse, hh = fb.height() / 2 * pulse;
@@ -939,7 +1016,7 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
             p.setColor(0xFFFFFFFF);
             paw(c, cx - hw + dp(28), cy + dp(6), dp(8));
             text(c, tx.freeze, cx + dp(18), cy + dp(7), dp(19), 0xFFFFFFFF, Paint.Align.CENTER, false);
-            if (g.cat.hidden) text(c, tx.hidden, w / 2f, fb.top - dp(10), dp(16), 0xFFB9F6CA, Paint.Align.CENTER, true);
+            if (g.cat.hidden) text(c, tx.hidden, w / 2f, fb.top - dp(40), dp(16), 0xFFB9F6CA, Paint.Align.CENTER, true);
         }
 
         // tip banner

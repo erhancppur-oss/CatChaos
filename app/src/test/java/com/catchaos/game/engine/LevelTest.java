@@ -29,6 +29,10 @@ public class LevelTest {
         public void onSpotted(float amount) {}
         public void onCountdown(int n) {}
         public void onEnd(int phase) {}
+        public void onPeekWarn(Owner o) {}
+        public void onDogWake(Dog d) {}
+        public void onBark(Dog d) {}
+        public void onAnger(int level) {}
     }
 
     @Test

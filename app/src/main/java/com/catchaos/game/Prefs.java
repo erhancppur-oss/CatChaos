@@ -23,6 +23,14 @@ public final class Prefs {
     public static boolean voice() { return sp.getBoolean("voice", true); }
     public static void setVoice(boolean v) { sp.edit().putBoolean("voice", v).apply(); }
 
+    /** TTS voice name for the owners; "" = automatic (best male / female voice). */
+    public static String ownerVoice() { return sp.getString("owner_voice", ""); }
+    public static void setOwnerVoice(String v) { sp.edit().putString("owner_voice", v).apply(); }
+
+    /** 0 lively (default), 1 natural, 2 calm */
+    public static int voiceStyle() { return sp.getInt("voice_style", 0); }
+    public static void setVoiceStyle(int v) { sp.edit().putInt("voice_style", v).apply(); }
+
     public static boolean bubbles() { return sp.getBoolean("bubbles", true); }
     public static void setBubbles(boolean v) { sp.edit().putBoolean("bubbles", v).apply(); }
 

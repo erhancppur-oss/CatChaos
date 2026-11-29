@@ -5,14 +5,14 @@ import java.util.Random;
 /** The human. Busy most of the time, but turns around to check on the cat. Red light, green light! */
 public final class Owner {
     public static final int DISTRACTED = 0, ALERT = 1, WATCHING = 2, TURNING_BACK = 3, LEAVING = 4, AWAY = 5,
-            RETURNING = 6, ANGRY = 7, CALL = 8, HAPPY = 9;
+            RETURNING = 6, ANGRY = 7, CALL = 8, HAPPY = 9, PEEK_WARN = 10, PEEK = 11;
 
     // expressions
     public static final int EX_BUSY = 0, EX_SUSPICIOUS = 1, EX_ANGRY = 2, EX_SHOCKED = 3, EX_HAPPY = 4, EX_SLEEP = 5, EX_NEUTRAL = 6, EX_LAUGH = 7;
 
     // speech groups (string arrays in resources)
     public static final int SAY_CHATTER = 0, SAY_ALERT = 1, SAY_INNOCENT = 2, SAY_MESS = 3, SAY_CAUGHT = 4, SAY_OUCH = 5,
-            SAY_CUTE = 6, SAY_DOORBELL = 7, SAY_BACK = 8, SAY_FAKE = 9, SAY_HEARD = 10, SAY_WAKE = 11, SAY_CALL = 12, SAY_WIN = 13;
+            SAY_CUTE = 6, SAY_DOORBELL = 7, SAY_BACK = 8, SAY_FAKE = 9, SAY_HEARD = 10, SAY_WAKE = 11, SAY_CALL = 12, SAY_WIN = 13, SAY_PANIC = 14, SAY_DOG = 15;
 
     public final int type;
     public final Room.Spot spot;
@@ -33,6 +33,8 @@ public final class Owner {
     public float exprT;
     public boolean watchedFresh; // just started watching
     public float laughT;
+    /** owner's temper 0..1 (copied from the world every frame) */
+    float anger;
 
     public Owner(int type, Room.Spot spot, int variant, LevelSpec spec, Random rnd, float firstDelay) {
         this.type = type;
@@ -49,7 +51,12 @@ public final class Owner {
     public boolean sleeper() { return type == LevelSpec.OWNER_SLEEPER; }
 
     /** True while the owner can see the room. */
-    public boolean watching() { return (state == WATCHING || state == ANGRY || state == HAPPY) && face > 0.65f; }
+    public boolean watching() { return state == PEEK || (state == WATCHING || state == ANGRY || state == HAPPY) && face > 0.65f; }
+
+    /** Checking the room secretly (mirror, phone camera, webcam) without turning around. */
+    public boolean peeking() { return state == PEEK; }
+
+    public int peekDevice() { return spec.peekDevice; }
 
     public boolean present() { return away < 0.5f; }
 
@@ -59,7 +66,7 @@ public final class Owner {
         float d = rand(spec.distractMin, spec.distractMax);
         if (sleeper()) d *= 1.6f;
         if (type == LevelSpec.OWNER_GUEST) d *= 1.35f; // two of them
-        return d;
+        return d * (1f - 0.45f * anger);
     }
 
     void go(int s, float duration) {
@@ -70,6 +77,7 @@ public final class Owner {
 
     /** Called every frame. Returns a speech group to say, or -1. */
     int update(float dt, GameWorld w) {
+        anger = w.anger;
         anim += dt;
         t += dt;
         if (exprT > 0) exprT -= dt;
@@ -104,8 +112,13 @@ public final class Owner {
                         w.events.onDoorbell();
                         break;
                     }
+                    if (rnd.nextFloat() < spec.peekChance + 0.2f * anger * (spec.peekChance > 0 ? 1 : 0)) {
+                        go(PEEK_WARN, rand(0.5f, 0.7f) * (1f - 0.25f * anger));
+                        w.events.onPeekWarn(this);
+                        break;
+                    }
                     fake = rnd.nextFloat() < spec.fakeChance;
-                    go(ALERT, spec.warnTime * rand(0.85f, 1.15f) * (sleeper() ? 1.25f : 1f));
+                    go(ALERT, spec.warnTime * rand(0.85f, 1.15f) * (sleeper() ? 1.25f : 1f) * (1f - 0.3f * anger));
                     expr = EX_SUSPICIOUS;
                     if (rnd.nextFloat() < 0.55f) say = SAY_ALERT;
                     w.events.onAlert(this);
@@ -125,8 +138,20 @@ public final class Owner {
                     }
                 }
                 break;
+            case PEEK_WARN:
+                targetFace = 0f;
+                if (t >= dur) {
+                    go(PEEK, rand(0.9f, 1.4f) + anger * 0.6f);
+                    watchedFresh = true;
+                }
+                break;
+            case PEEK:
+                targetFace = 0f;
+                if (t >= dur) go(DISTRACTED, distractTime());
+                break;
             case WATCHING:
                 targetFace = 1f;
+                if (anger > 0.6f && exprT <= 0) expr = EX_ANGRY;
                 if (t >= dur) go(TURNING_BACK, 0.35f);
                 break;
             case TURNING_BACK:
@@ -184,7 +209,7 @@ public final class Owner {
             noise += loud * 0.42f;
             return -1;
         }
-        float chance = spec.hearing * loud * 0.55f;
+        float chance = spec.hearing * loud * 0.55f * (1f + anger);
         if (type == LevelSpec.OWNER_GRANDMA) chance *= 1.3f;
         if (t > 1.2f && rnd.nextFloat() < chance) {
             fake = false;
@@ -193,6 +218,17 @@ public final class Owner {
             return SAY_HEARD;
         }
         return -1;
+    }
+
+    /** The dog barked: everybody turns around fast. */
+    int dogBark() {
+        if (state != DISTRACTED && state != PEEK_WARN && state != PEEK && state != ALERT) return -1;
+        fake = false;
+        away = 0;
+        go(ALERT, 0.4f);
+        expr = EX_SUSPICIOUS;
+        if (sleeper()) noise = 0.3f;
+        return SAY_DOG;
     }
 
     /** Hit by a falling object. */

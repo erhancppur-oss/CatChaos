@@ -59,7 +59,7 @@ public class GameActivity extends AppCompatActivity implements GameView.Listener
             overlay.setPadding(i.left, i.top, i.right, i.bottom);
             return insets;
         });
-        voice = new OwnerVoice(this, getResources().getConfiguration().getLocales().get(0));
+        voice = new OwnerVoice(this, getResources().getConfiguration().getLocales().get(0), Prefs.ownerVoice(), Prefs.voiceStyle());
         if (!AdManager.ready()) AdManager.gatherConsent(this);
         newWorld();
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -111,7 +111,8 @@ public class GameActivity extends AppCompatActivity implements GameView.Listener
         t.abilities[1] = getString(R.string.abil_sweep);
         t.abilities[2] = getString(R.string.abil_cute);
         int[] ids = {0, R.array.say_alert, R.array.say_innocent, R.array.say_mess, R.array.say_caught, R.array.say_ouch, R.array.say_cute,
-                R.array.say_doorbell, R.array.say_back, R.array.say_fake, R.array.say_heard, R.array.say_wake, R.array.say_call, R.array.say_win};
+                R.array.say_doorbell, R.array.say_back, R.array.say_fake, R.array.say_heard, R.array.say_wake, R.array.say_call, R.array.say_win,
+                R.array.say_panic, R.array.say_dog};
         for (int i = 1; i < ids.length; i++) t.say[i] = r.getStringArray(ids[i]);
         int[] chatter = {R.array.chatter_phone, R.array.chatter_chef, R.array.chatter_worker, R.array.chatter_sleeper,
                 R.array.chatter_grandma, R.array.chatter_shop, R.array.chatter_guest, R.array.chatter_parent};
@@ -120,6 +121,9 @@ public class GameActivity extends AppCompatActivity implements GameView.Listener
         t.tipTap = getString(R.string.tip_tap);
         t.tipFreeze = getString(R.string.tip_freeze);
         t.tipHide = getString(R.string.tip_hide);
+        t.tipPeek = getString(R.string.tip_peek);
+        t.tipDog = getString(R.string.tip_dog);
+        t.tipCam = getString(R.string.tip_cam);
         return t;
     }
 
@@ -169,6 +173,9 @@ public class GameActivity extends AppCompatActivity implements GameView.Listener
         p.addView(line("⭐⭐  " + Ui.money(Math.round(world.target * 1.5f)), 18, Ui.INK));
         p.addView(line("⭐⭐⭐  " + goalText(), 18, Ui.INK));
         if (spec.doorbells > 0) p.addView(line(getString(R.string.hint_doorbell), 15, 0xFF00897B));
+        if (spec.peekChance > 0) p.addView(line(getString(R.string.hint_peek), 15, 0xFFC62828));
+        if (spec.dog) p.addView(line(getString(R.string.hint_dog), 15, 0xFFC62828));
+        if (spec.cctv) p.addView(line(getString(R.string.hint_cam), 15, 0xFFC62828));
         String skill = null;
         if (spec.number == LevelSpec.ZOOMIES_LEVEL) skill = getString(R.string.abil_zoomies) + ": " + getString(R.string.skill_zoomies);
         if (spec.number == LevelSpec.SWEEP_LEVEL) skill = getString(R.string.abil_sweep) + ": " + getString(R.string.skill_sweep);

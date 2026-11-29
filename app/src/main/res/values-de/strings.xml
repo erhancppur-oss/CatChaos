@@ -81,6 +81,14 @@
         <item>Moppel</item>
         <item>Sphynx</item>
         <item>Perser</item>
+        <item>Kuhkatze</item>
+        <item>Lilac</item>
+        <item>Russisch Blau</item>
+        <item>Bengal</item>
+        <item>Scottish Fold</item>
+        <item>Maine Coon</item>
+        <item>Ragdoll</item>
+        <item>Galaxie</item>
     </string-array>
     <string-array name="cat_desc">
         <item>Der klassische Unruhestifter.</item>
@@ -91,6 +99,14 @@
         <item>Schwere Pfoten: schiebt stärker.</item>
         <item>Die schnellste Katze.</item>
         <item>Flauschig: stärkstes Süßes Miau.</item>
+        <item>Muh! Ein bisschen Glück.</item>
+        <item>Pastell-Tigerchen, süßes Miau.</item>
+        <item>Leise Pfoten: schwer zu entdecken.</item>
+        <item>Wilde Flecken: superschnell.</item>
+        <item>Faltohren: süß und glücklich.</item>
+        <item>Riesiges Fellknäuel: schiebt stark.</item>
+        <item>Kuschelkatze: bestes Süßes Miau.</item>
+        <item>Kosmische Katze: in allem gut.</item>
     </string-array>
     <string-array name="hat_names">
         <item>Kein Hut</item>
@@ -103,6 +119,14 @@
         <item>Kochmütze</item>
         <item>Sonnenbrille</item>
         <item>Zauberhut</item>
+        <item>Mütze</item>
+        <item>Blumenkranz</item>
+        <item>Kopfhörer</item>
+        <item>Cowboyhut</item>
+        <item>Zylinder</item>
+        <item>Heiligenschein</item>
+        <item>Teufelshörner</item>
+        <item>Einhorn-Horn</item>
     </string-array>
     <string name="set_music">Musik</string>
     <string name="set_sfx">Soundeffekte</string>
@@ -137,4 +161,19 @@
     <string-array name="chatter_shop"><item>Hmm, interessante Nachrichten.</item><item>Diese Preise heutzutage…</item><item>Sehr selten, sehr teuer.</item></string-array>
     <string-array name="chatter_guest"><item>Was für eine schöne Hochzeit!</item><item>Prost!</item><item>Haha, wirklich?</item><item>Ist die Torte für uns?</item></string-array>
     <string-array name="chatter_parent"><item>Wo ist das Klebeband?</item><item>Ho ho ho!</item><item>Noch ein Geschenk…</item></string-array>
+
+    <!-- v1.1 -->
+    <string name="set_voice_style">Stimmstil</string>
+    <string-array name="voice_styles"><item>Lebhaft</item><item>Natürlich</item><item>Ruhig</item></string-array>
+    <string name="set_voice_pick">Stimme wählen</string>
+    <string name="voice_auto">Automatisch (beste Stimme)</string>
+    <string name="voice_n">Stimme %d</string>
+    <string name="tip_peek">Vorsicht! Sie können auch per Spiegel oder Kamera schauen!</string>
+    <string name="tip_dog">Pssst! Weck den Hund nicht – wenn er dich sieht, bellt er!</string>
+    <string name="tip_cam">Überwachungskamera! Beweg dich nicht in ihrem Lichtkegel.</string>
+    <string name="hint_peek">🪞 Heimliche Blicke: Sie sehen dich per Spiegel oder Kamera!</string>
+    <string name="hint_dog">🐶 Hier schläft ein Hund. Wacht er auf und sieht dich, bellt er!</string>
+    <string name="hint_cam">📹 Eine Überwachungskamera schwenkt durch den Raum.</string>
+    <string-array name="say_panic"><item>Meine Sachen! Hör auf!</item><item>Nicht mein Lieblingsstück!</item><item>Das gerät außer Kontrolle!</item><item>Ich halte das nicht mehr aus!</item><item>AAARGH! WER MACHT DAS?!</item></string-array>
+    <string-array name="say_dog"><item>Was ist los, mein Junge?</item><item>Warum bellst du?</item><item>Ruhig! Was hast du gesehen?</item></string-array>
 </resources>

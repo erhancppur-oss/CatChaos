@@ -81,6 +81,14 @@
         <item>Gordinho</item>
         <item>Sphynx</item>
         <item>Persa</item>
+        <item>Gato vaca</item>
+        <item>Lilás</item>
+        <item>Azul russo</item>
+        <item>Bengal</item>
+        <item>Scottish Fold</item>
+        <item>Maine Coon</item>
+        <item>Ragdoll</item>
+        <item>Galáxia</item>
     </string-array>
     <string-array name="cat_desc">
         <item>O bagunceiro clássico.</item>
@@ -91,6 +99,14 @@
         <item>Patas pesadas: empurra mais forte.</item>
         <item>O gato mais rápido.</item>
         <item>Fofinho: o Miau fofo mais forte.</item>
+        <item>Muu! Um pouco de sorte.</item>
+        <item>Tigrado pastel, miau doce.</item>
+        <item>Patas silenciosas: difícil de ver.</item>
+        <item>Manchas selvagens: super rápido.</item>
+        <item>Orelhas dobradas: fofo e sortudo.</item>
+        <item>Bola de pelo gigante: empurra forte.</item>
+        <item>Grudento: o melhor Miau fofo.</item>
+        <item>Gato cósmico: bom em tudo.</item>
     </string-array>
     <string-array name="hat_names">
         <item>Sem chapéu</item>
@@ -103,6 +119,14 @@
         <item>Chapéu de chef</item>
         <item>Óculos de sol</item>
         <item>Chapéu de mago</item>
+        <item>Gorro</item>
+        <item>Coroa de flores</item>
+        <item>Fones de ouvido</item>
+        <item>Chapéu de caubói</item>
+        <item>Cartola</item>
+        <item>Auréola</item>
+        <item>Chifres de diabo</item>
+        <item>Chifre de unicórnio</item>
     </string-array>
     <string name="set_music">Música</string>
     <string name="set_sfx">Efeitos sonoros</string>
@@ -137,4 +161,19 @@
     <string-array name="chatter_shop"><item>Hmm, notícia interessante.</item><item>Os preços hoje em dia…</item><item>Muito raro, muito caro.</item></string-array>
     <string-array name="chatter_guest"><item>Que casamento lindo!</item><item>Saúde!</item><item>Haha, sério?</item><item>Esse bolo é pra gente?</item></string-array>
     <string-array name="chatter_parent"><item>Cadê a fita adesiva?</item><item>Ho ho ho!</item><item>Mais um presente…</item></string-array>
+
+    <!-- v1.1 -->
+    <string name="set_voice_style">Estilo de voz</string>
+    <string-array name="voice_styles"><item>Animada</item><item>Natural</item><item>Calma</item></string-array>
+    <string name="set_voice_pick">Escolher voz</string>
+    <string name="voice_auto">Automática (melhor voz)</string>
+    <string name="voice_n">Voz %d</string>
+    <string name="tip_peek">Cuidado! Eles também podem olhar por um espelho ou câmera!</string>
+    <string name="tip_dog">Shh! Não acorde o cachorro – se ele te vir, ele late!</string>
+    <string name="tip_cam">Câmera de segurança! Não se mexa dentro do cone de luz.</string>
+    <string name="hint_peek">🪞 Espiadas: eles podem te ver por um espelho ou câmera!</string>
+    <string name="hint_dog">🐶 Um cachorro dorme aqui. Se acordar e te vir, ele late!</string>
+    <string name="hint_cam">📹 Uma câmera de segurança vigia o cômodo.</string>
+    <string-array name="say_panic"><item>Minhas coisas! Pare!</item><item>O meu favorito não!</item><item>Isso está saindo do controle!</item><item>Não aguento mais!</item><item>AAAH! QUEM ESTÁ FAZENDO ISSO?!</item></string-array>
+    <string-array name="say_dog"><item>O que foi, garoto?</item><item>Por que você está latindo?</item><item>Quieto! O que você viu?</item></string-array>
 </resources>

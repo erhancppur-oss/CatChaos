@@ -13,7 +13,7 @@ import java.util.Random;
  */
 public final class SoundBank {
     public static final int MEOW = 0, MEOW_CUTE = 1, MEOW_LONG = 2, HISS = 3, PURR = 4, SNORE = 5, SCREAM = 6, SCREAM2 = 7,
-            AHHH = 8, LAUGH = 9, LAUGH_MAN = 10, GIGGLE = 11, GLASS = 12, ANGRY_CAT = 13;
+            AHHH = 8, LAUGH = 9, LAUGH_MAN = 10, GIGGLE = 11, GLASS = 12, ANGRY_CAT = 13, BARK = 14;
 
     private static final String[][] FILES = {
             {"meow1.wav", "meow2.wav", "meow3.wav", "meow4.wav", "meow5.wav"}, // MEOW
@@ -30,6 +30,7 @@ public final class SoundBank {
             {"giggle.wav"},                                                      // GIGGLE
             {"glass1.wav", "glass2.wav", "glass3.wav", "glass4.wav"},            // GLASS
             {"angry1.wav", "angry2.wav"},                                        // ANGRY_CAT
+            {"bark1.wav", "bark2.wav", "bark3.wav"},                             // BARK
     };
 
     private static SoundBank instance;

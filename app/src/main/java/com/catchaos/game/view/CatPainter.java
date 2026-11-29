@@ -90,7 +90,7 @@ public final class CatPainter {
         c.drawLine(x0, y0, x1, y1, s);
         // paw
         int paw = pawLight ? (far ? shade(b.belly, 0.85f) : b.belly) : col;
-        if (b.pattern == 3) paw = far ? shade(b.dark, 0.85f) : b.dark;
+        if (b.points) paw = far ? shade(b.dark, 0.85f) : b.dark;
         p.setColor(outline(b));
         oval(c, p, x1 + 3, y1 - 2, w * 0.72f + 2.5f, w * 0.45f + 2.5f);
         p.setColor(paw);
@@ -98,15 +98,15 @@ public final class CatPainter {
     }
 
     private void tail(Canvas c, Path path, Breed b, float width) {
-        float wdt = b.pattern == 5 ? width * 0.6f : (b.pattern == 6 ? width * 1.6f : width);
+        float wdt = b.hairless ? width * 0.6f : (b.fluffy ? width * 1.6f : width);
         o.setColor(outline(b));
         o.setStrokeWidth(wdt + 5);
         c.drawPath(path, o);
-        s.setColor(b.pattern == 3 || b.pattern == 0 && b == Breed.NINJA ? b.dark : (b.pattern == 2 ? b.base : b.base));
-        if (b.pattern == 3) s.setColor(b.dark);
+        s.setColor(b.points || b.pattern == 0 && b == Breed.NINJA ? b.dark : (b.tux ? b.base : b.base));
+        if (b.points) s.setColor(b.dark);
         s.setStrokeWidth(wdt);
         c.drawPath(path, s);
-        if (b.pattern == 1) {
+        if (b.tabby) {
             // rings
             s.setColor(b.dark);
             s.setStrokeWidth(wdt);
@@ -114,8 +114,8 @@ public final class CatPainter {
             c.drawPath(path, s);
             s.setPathEffect(null);
         }
-        if (b.pattern == 4) {
-            s.setColor(0xFFE8913A);
+        if (b.patches) {
+            s.setColor(b.accent);
             s.setStrokeWidth(wdt);
             s.setPathEffect(new android.graphics.DashPathEffect(new float[]{22, 30}, 0));
             c.drawPath(path, s);
@@ -128,11 +128,11 @@ public final class CatPainter {
         c.save();
         c.rotate(tilt, hx, hy);
         boolean front = mood == STARE || mood == CAUGHT || mood == HAPPY;
-        boolean flat = mood == CAUGHT;
-        float earScale = b.pattern == 5 ? 1.35f : 1f;
+        boolean flat = mood == CAUGHT || b.fold;
+        float earScale = b.hairless ? 1.35f : 1f;
         // ears
-        int earCol = b.pattern == 3 ? b.dark : b.base;
-        if (b.pattern == 4) earCol = 0xFF3E2723;
+        int earCol = b.points ? b.dark : b.base;
+        if (b.patches) earCol = b.dark;
         float ex1 = front ? hx - r * 0.62f : hx - r * 0.45f;
         float ex2 = front ? hx + r * 0.62f : hx + r * 0.42f;
         for (int k = 0; k < 2; k++) {
@@ -166,7 +166,7 @@ public final class CatPainter {
         }
         // head shape
         body.reset();
-        float rx = r * (b.pattern == 6 ? 1.18f : 1.1f), ry = r * (b.pattern == 6 ? 1.0f : 0.95f);
+        float rx = r * (b.fluffy ? 1.18f : 1.1f), ry = r * (b.fluffy ? 1.0f : 0.95f);
         Gfx.R.set(hx - rx, hy - ry, hx + rx, hy + ry);
         body.addOval(Gfx.R, Path.Direction.CW);
         if (!front) {
@@ -205,10 +205,24 @@ public final class CatPainter {
                 break;
             }
             case 4: {
-                p.setColor(0xFFE8913A);
+                p.setColor(b.accent);
                 oval(c, p, hx - r * 0.55f, hy - r * 0.45f, r * 0.6f, r * 0.55f);
-                p.setColor(0xFF3E2723);
+                p.setColor(b.dark);
                 oval(c, p, hx + r * 0.5f, hy - r * 0.6f, r * 0.45f, r * 0.4f);
+                break;
+            }
+            case 7: {
+                p.setColor(b.dark);
+                for (int k = 0; k < 5; k++) oval(c, p, hx - r * 0.6f + k * r * 0.3f, hy - r * (0.7f - (k % 2) * 0.15f), r * 0.09f, r * 0.07f);
+                break;
+            }
+            case 8: {
+                p.setColor(0xFF000000);
+                p.setShader(new RadialGradient(hx - r * 0.3f, hy - r * 0.3f, r * 1.1f, alpha(b.accent, 150), alpha(b.accent, 0), Shader.TileMode.CLAMP));
+                c.drawCircle(hx - r * 0.3f, hy - r * 0.3f, r * 1.1f, p);
+                p.setShader(null);
+                p.setColor(0xFFFFFFFF);
+                for (int k = 0; k < 6; k++) Gfx.star(c, p, hx - r * 0.8f + (k * 37 % 17) / 17f * r * 1.6f, hy - r * 0.9f + (k * 23 % 11) / 11f * r * 0.9f, r * 0.07f + (k % 2) * r * 0.04f, 4, 0.35f);
                 break;
             }
             case 5: {
@@ -228,8 +242,8 @@ public final class CatPainter {
         // cheeks / muzzle
         float mx = front ? hx : hx + r * 0.82f;
         float my = hy + r * 0.28f;
-        p.setColor(b.pattern == 3 ? shade(b.dark, 1.2f) : alpha(b.belly, 235));
-        if (b.pattern != 2) {
+        p.setColor(b.points ? shade(b.dark, 1.2f) : alpha(b.belly, 235));
+        if (!b.tux) {
             oval(c, p, mx - r * 0.2f, my, r * 0.26f, r * 0.2f);
             oval(c, p, mx + r * 0.2f, my, r * 0.26f, r * 0.2f);
         }
@@ -279,7 +293,7 @@ public final class CatPainter {
         // whiskers
         s.setColor(0xCCFFFFFF);
         s.setStrokeWidth(1.6f);
-        if (b.pattern == 5) s.setStrokeWidth(0.8f);
+        if (b.hairless) s.setStrokeWidth(0.8f);
         for (int k = -1; k <= 1; k++) {
             if (front) {
                 c.drawLine(hx - r * 0.35f, my + k * r * 0.08f, hx - r * 1.45f, my + k * r * 0.22f - r * 0.05f, s);
@@ -445,6 +459,84 @@ public final class CatPainter {
                 Gfx.star(c, p, hx + r * 0.25f, top - r * 0.95f, r * 0.12f, 5, 0.45f);
                 break;
             }
+            case BEANIE: {
+                p.setColor(0xFF26A69A);
+                Gfx.R.set(hx - r * 0.85f, top - r * 0.55f, hx + r * 0.85f, top + r * 0.55f);
+                c.drawArc(Gfx.R, 180, 180, true, p);
+                p.setColor(0xFF00796B);
+                Gfx.rrect(c, p, hx - r * 0.9f, top - r * 0.05f, hx + r * 0.9f, top + r * 0.2f, r * 0.1f);
+                p.setColor(0xFFFFFFFF);
+                c.drawCircle(hx, top - r * 0.6f, r * 0.17f, p);
+                break;
+            }
+            case FLOWERS: {
+                int[] fc = {0xFFFF4081, 0xFFFFEB3B, 0xFF7C4DFF, 0xFFFF7043, 0xFF40C4FF};
+                for (int k = 0; k < 5; k++) {
+                    float fx = hx - r * 0.8f + k * r * 0.4f, fy = top + r * 0.05f - (float) Math.sin(k * 0.8f) * r * 0.12f;
+                    p.setColor(fc[k]);
+                    for (int q = 0; q < 5; q++) {
+                        double a = q * Math.PI * 2 / 5;
+                        c.drawCircle(fx + (float) Math.cos(a) * r * 0.1f, fy + (float) Math.sin(a) * r * 0.1f, r * 0.09f, p);
+                    }
+                    p.setColor(0xFFFFF59D);
+                    c.drawCircle(fx, fy, r * 0.06f, p);
+                }
+                break;
+            }
+            case HEADPHONES: {
+                s.setColor(0xFF263238);
+                s.setStrokeWidth(r * 0.14f);
+                Gfx.R.set(hx - r * 0.95f, top - r * 0.6f, hx + r * 0.95f, top + r * 1.0f);
+                c.drawArc(Gfx.R, 190, 160, false, s);
+                p.setColor(0xFFE53935);
+                Gfx.oval(c, p, hx - r * 0.95f, hy - r * 0.05f, r * 0.2f, r * 0.3f);
+                Gfx.oval(c, p, hx + r * 0.95f, hy - r * 0.05f, r * 0.2f, r * 0.3f);
+                break;
+            }
+            case COWBOY: {
+                p.setColor(0xFF8D6E63);
+                Gfx.oval(c, p, hx, top + r * 0.12f, r * 1.25f, r * 0.2f);
+                p.setColor(0xFF795548);
+                Gfx.rrect(c, p, hx - r * 0.55f, top - r * 0.6f, hx + r * 0.55f, top + r * 0.12f, r * 0.25f);
+                p.setColor(0xFF4E342E);
+                c.drawRect(hx - r * 0.56f, top - r * 0.08f, hx + r * 0.56f, top + r * 0.04f, p);
+                break;
+            }
+            case TOP_HAT: {
+                p.setColor(0xFF212121);
+                Gfx.oval(c, p, hx, top + r * 0.1f, r * 0.95f, r * 0.16f);
+                c.drawRect(hx - r * 0.55f, top - r * 1.0f, hx + r * 0.55f, top + r * 0.1f, p);
+                p.setColor(0xFFC62828);
+                c.drawRect(hx - r * 0.56f, top - r * 0.15f, hx + r * 0.56f, top + r * 0.02f, p);
+                break;
+            }
+            case HALO: {
+                float fl = (float) Math.sin(t * 3) * r * 0.06f;
+                p.setColor(0xFF000000);
+                p.setShader(new RadialGradient(hx, top - r * 0.55f + fl, r * 1.1f, 0x66FFF59D, 0x00FFF59D, Shader.TileMode.CLAMP));
+                c.drawCircle(hx, top - r * 0.55f + fl, r * 1.1f, p);
+                p.setShader(null);
+                s.setColor(0xFFFFD54F);
+                s.setStrokeWidth(r * 0.12f);
+                Gfx.oval(c, s, hx, top - r * 0.55f + fl, r * 0.6f, r * 0.16f);
+                break;
+            }
+            case DEVIL: {
+                p.setColor(0xFFD50000);
+                c.drawPath(poly(hx - r * 0.65f, top + r * 0.1f, hx - r * 0.35f, top + r * 0.05f, hx - r * 0.75f, top - r * 0.55f), p);
+                c.drawPath(poly(hx + r * 0.65f, top + r * 0.1f, hx + r * 0.35f, top + r * 0.05f, hx + r * 0.75f, top - r * 0.55f), p);
+                break;
+            }
+            case UNICORN: {
+                p.setColor(0xFF000000);
+                p.setShader(new LinearGradient(hx, top + r * 0.1f, hx, top - r * 1.1f, 0xFFF8BBD0, 0xFFFFF59D, Shader.TileMode.CLAMP));
+                c.drawPath(poly(hx - r * 0.18f, top + r * 0.12f, hx + r * 0.18f, top + r * 0.12f, hx + r * 0.05f, top - r * 1.05f), p);
+                p.setShader(null);
+                s.setColor(0xFFE1BEE7);
+                s.setStrokeWidth(r * 0.04f);
+                for (int k = 1; k < 4; k++) c.drawLine(hx - r * 0.17f + k * r * 0.04f, top - k * r * 0.25f + r * 0.1f, hx + r * 0.17f - k * r * 0.04f, top - k * r * 0.25f, s);
+                break;
+            }
             default:
                 break;
         }
@@ -456,10 +548,10 @@ public final class CatPainter {
         c.clipPath(path);
         // belly
         p.setColor(b.belly);
-        if (b.pattern == 2) {
+        if (b.tux) {
             if (sit) oval(c, p, r - (r - l) * 0.3f, btm - (btm - t) * 0.35f, (r - l) * 0.32f, (btm - t) * 0.55f);
             else oval(c, p, (l + r) / 2 + (r - l) * 0.15f, btm, (r - l) * 0.38f, (btm - t) * 0.45f);
-        } else if (b.pattern != 4 && b.pattern != 6 && b.pattern != 0) {
+        } else if (!b.patches && !b.fluffy && b.pattern != 0) {
             p.setColor(alpha(b.belly, 200));
             if (sit) oval(c, p, r - (r - l) * 0.25f, btm - (btm - t) * 0.3f, (r - l) * 0.25f, (btm - t) * 0.45f);
             else oval(c, p, (l + r) / 2, btm + (btm - t) * 0.1f, (r - l) * 0.42f, (btm - t) * 0.42f);
@@ -483,12 +575,40 @@ public final class CatPainter {
                 p.setShader(null);
                 break;
             case 4:
-                p.setColor(0xFFE8913A);
+                p.setColor(b.accent);
                 oval(c, p, l + (r - l) * 0.25f, t + (btm - t) * 0.3f, (r - l) * 0.28f, (btm - t) * 0.4f);
-                p.setColor(0xFF3E2723);
+                p.setColor(b.dark);
                 oval(c, p, l + (r - l) * 0.7f, t + (btm - t) * 0.2f, (r - l) * 0.2f, (btm - t) * 0.35f);
                 oval(c, p, l + (r - l) * 0.5f, btm, (r - l) * 0.12f, (btm - t) * 0.2f);
                 break;
+            case 7: {
+                // leopard-like rosettes
+                for (int k = 0; k < 14; k++) {
+                    float x = l + (r - l) * ((k * 0.137f + 0.05f) % 0.95f);
+                    float y = t + (btm - t) * ((k * 0.291f + 0.12f) % 0.85f);
+                    float rr = (r - l) * 0.045f;
+                    p.setColor(alpha(b.dark, 220));
+                    oval(c, p, x, y, rr * 1.3f, rr);
+                    p.setColor(shade(b.base, 0.85f));
+                    oval(c, p, x, y, rr * 0.55f, rr * 0.45f);
+                }
+                break;
+            }
+            case 8: {
+                p.setColor(0xFF000000);
+                p.setShader(new RadialGradient(l + (r - l) * 0.35f, t + (btm - t) * 0.4f, (r - l) * 0.6f, alpha(b.accent, 170), alpha(b.accent, 0), Shader.TileMode.CLAMP));
+                c.drawRect(l, t, r, btm, p);
+                p.setShader(new RadialGradient(l + (r - l) * 0.75f, t + (btm - t) * 0.6f, (r - l) * 0.45f, 0x8840C4FF, 0x0040C4FF, Shader.TileMode.CLAMP));
+                c.drawRect(l, t, r, btm, p);
+                p.setShader(null);
+                for (int k = 0; k < 16; k++) {
+                    float x = l + (r - l) * ((k * 0.173f + 0.07f) % 0.95f);
+                    float y = t + (btm - t) * ((k * 0.317f + 0.1f) % 0.9f);
+                    p.setColor(k % 3 == 0 ? 0xFFFFF59D : 0xFFFFFFFF);
+                    Gfx.star(c, p, x, y, (r - l) * (k % 3 == 0 ? 0.03f : 0.016f), 4, 0.35f);
+                }
+                break;
+            }
             case 5:
                 s.setColor(shade(b.base, 0.82f));
                 s.setStrokeWidth(2.5f);
@@ -510,7 +630,7 @@ public final class CatPainter {
     }
 
     private void fluff(Canvas c, Breed b, float cx, float cy, float rx, float ry) {
-        if (b.pattern != 6) return;
+        if (!b.fluffy) return;
         p.setColor(b.base);
         for (int k = 0; k < 14; k++) {
             double a = k * Math.PI * 2 / 14;
@@ -554,8 +674,8 @@ public final class CatPainter {
         Path tailPath = new Path(tmp);
         tail(c, tailPath, b, 13);
         // far legs
-        int legCol = b.pattern == 3 ? shade(b.base, 0.95f) : b.base;
-        boolean light = b.pattern == 2 || b.pattern == 6 || b.pattern == 4;
+        int legCol = b.points ? shade(b.base, 0.95f) : b.base;
+        boolean light = b.tux || b.fluffy || b.patches;
         if (pose == JUMP) {
             float k = jumpK;
             float ext = k < 0.5f ? 1 : 0.6f;
@@ -611,8 +731,8 @@ public final class CatPainter {
         }
         Path tailPath = new Path(tmp);
         if (pose == CAUGHT) tail(c, tailPath, b, 20);
-        int legCol = b.pattern == 3 ? shade(b.base, 0.95f) : b.base;
-        boolean light = b.pattern == 2 || b.pattern == 6 || b.pattern == 4;
+        int legCol = b.points ? shade(b.base, 0.95f) : b.base;
+        boolean light = b.tux || b.fluffy || b.patches;
         // far front leg
         leg(c, 12, -50, 12, 0, 12, legCol, b, true, light);
         body.reset();
@@ -668,7 +788,7 @@ public final class CatPainter {
         tmp.moveTo(-50, -10);
         tmp.cubicTo(-70, 4, 0, 6, 30, -2);
         tail(c, new Path(tmp), b, 12);
-        p.setColor(b.pattern == 2 || b.pattern == 6 ? b.belly : b.base);
+        p.setColor(b.tux || b.fluffy ? b.belly : b.base);
         oval(c, p, 40, -4, 12, 6);
         blink = blink || ((int) (t * 0.5f)) % 3 == 0;
         head(c, 46, -58, 27, b, hat, LICK == 0 ? SIT : HAPPY, 0);
