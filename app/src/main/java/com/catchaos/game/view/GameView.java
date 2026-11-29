@@ -950,8 +950,8 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
         s.setStrokeWidth(dp(1.8f));
         c.drawCircle(fx0 - fr * 0.35f, fy0 - fr * 0.1f, dp(1.6f), p);
         c.drawCircle(fx0 + fr * 0.35f, fy0 - fr * 0.1f, dp(1.6f), p);
-        c.drawLine(fx0 - fr * 0.6f, fy0 - fr * 0.45f - an * fr * 0.2f, fx0 - fr * 0.15f, fy0 - fr * 0.3f + an * fr * 0.15f, s);
-        c.drawLine(fx0 + fr * 0.6f, fy0 - fr * 0.45f - an * fr * 0.2f, fx0 + fr * 0.15f, fy0 - fr * 0.3f + an * fr * 0.15f, s);
+        c.drawLine(fx0 - fr * 0.6f, fy0 - fr * 0.42f - an * fr * 0.2f, fx0 - fr * 0.15f, fy0 - fr * 0.42f + an * fr * 0.25f, s);
+        c.drawLine(fx0 + fr * 0.6f, fy0 - fr * 0.42f - an * fr * 0.2f, fx0 + fr * 0.15f, fy0 - fr * 0.42f + an * fr * 0.25f, s);
         rf.set(fx0 - fr * 0.4f, fy0 + fr * 0.25f, fx0 + fr * 0.4f, fy0 + fr * 0.65f);
         c.drawArc(rf, an > 0.5f ? 200 : 20, 140, false, s);
         float aL = fx0 + dp(20), aR = sR - dp(12);
